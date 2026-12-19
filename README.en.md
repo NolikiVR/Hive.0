@@ -6,8 +6,6 @@
 
 Author: Автор: ОЭЛ "Нолики ВР" · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr)
 
-> Current version: beta 0.4
-
 ---
 
 ## Contents
