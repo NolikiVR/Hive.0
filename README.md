@@ -1,11 +1,13 @@
 [README.md](https://github.com/user-attachments/files/36587540/README.md)
 # УЛЕЙ.0
 
+[EN](https://github.com/NolikiVR/Hive.0/blob/main/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/README.md)
+
 **Универсальный Локальный Единый Интерфейс** - программа сервер, которая превращает данные из игр в тактильные ощущения на самых разных устройствах: самодельных хаптик "пчёлках" (техническое название **ITA**), линейных приводах "трутнях" (техническое название **LTA**), Ble-устройствах через buttplug протокол и Solace Pro через Lovense Remote (позывной "шершень").
 
 Автор: ОЭЛ «Нолики ВР» · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr)
 
-> Текущая версия: бета 0.4. Документация на русском, локализация будет позже.
+> Текущая версия: бета 0.4
 
 ---
 
@@ -333,8 +335,8 @@
 - Patreon: <https://www.patreon.com/cw/noliki_vr>
 - Donation Alerts: <https://dalink.to/noliki_vr>
 
-**Лицензия:** [MIT License](https://github.com/NolikiVR/Hive.0/blob/main/LICENSE)
+**Лицензия:** [License](https://github.com/NolikiVR/Hive.0/blob/main/LICENSE)
 
 ---
 
-*Документация изменяется\дополняется; локализация будет позже*
+*Документация изменяется\дополняется*
