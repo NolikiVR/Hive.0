@@ -33,7 +33,7 @@ Each device type has its own control method:
 
 | Device | Control method |
 |---|---|
-| "bee" / "drone" | direct BLE broadcast via USB dongle |
+| "bee" / "dog-bee" | direct BLE broadcast via USB dongle |
 | BLE devices [full list](https://iostindex.com) | Buttplug protocol |
 | Solace Pro | local HTTP API of the Lovense Remote app |
 
@@ -55,7 +55,7 @@ HIVE sits in the middle and brings everything into one window:
 - **Unified server for games.** Games see your devices, Solace and BLE devices as Buttplug-protocol devices, without the Intiface Central frontend as a middleman
 - **Solving the "one client" problem.** Usually only one program can connect to Intiface. HIVE takes that place itself and pretends to be Intiface for games, so a game and VRChat control your devices at the same time without disconnecting anything. This is only for convenience, so you don't have to turn programs on and off when switching from game to game
 - **Smooth Solace Pro movement.** Control is built not through the Buttplug protocol but through the official app using the PatternV2 protocol, generated from the time passed by the game. If the game demands faster than the mechanism can go, extra movements are merged while preserving full amplitude
-- **Battery lifetime test.** Used to check the runtime of a setup of DIY bees and drones
+- **Battery lifetime test.** Used to check the runtime of a setup of DIY bees and dog-bees
 - **Customizable interface.** Compact and advanced modes, light and dark themes
 - **Event log.** Detailed operation log and API for debugging
 - **Intiface engine starts automatically** and runs in the background: no separate Intiface frontend window needed
