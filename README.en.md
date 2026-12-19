@@ -1,5 +1,7 @@
 # HIVE.0
 
+[EN](https://github.com/NolikiVR/Hive.0/blob/main/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/README.md)
+
 **Haptic Integration Versatile Engine by Noliki** - a server program that turns data from games into tactile sensations on a wide variety of devices: DIY haptic "bees" (technical name **ITA**), linear actuators "dog-bee" (technical name **LTA**), BLE devices via the buttplug protocol and Solace Pro via Lovense Remote (callsign "HORNet").
 
 Author: Автор: ОЭЛ "Нолики ВР" · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr)
@@ -333,7 +335,7 @@ Make sure the "Intiface" indicator is lit and the device is on and not occupied 
 - Patreon: <https://www.patreon.com/cw/noliki_vr>
 - Donation Alerts: <https://dalink.to/noliki_vr>
 
-**License:** [MIT License](https://github.com/NolikiVR/Hive.0/blob/main/LICENSE)
+**License:** [License](https://github.com/NolikiVR/Hive.0/blob/main/LICENSE)
 
 ---
 
