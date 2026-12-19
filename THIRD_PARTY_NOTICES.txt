@@ -1,0 +1,79 @@
+УЛЕЙ.0 (Hive.0) — Сторонние компоненты / Third-party notices
+
+Программа УЛЕЙ.0 использует перечисленные ниже компоненты. Они распространяются на условиях собственных
+лицензий; лицензия УЛЕЙ.0 (файл LICENSE) на них не распространяется.
+This program uses the components below. They remain under their own licences; the УЛЕЙ.0 LICENSE does
+not apply to them.
+
+================================================================================
+1. Qt 6 и PySide6 (Qt for Python) — LGPL-3.0
+================================================================================
+Автор: The Qt Company / Qt Project («Qt for Python Team»). Сайт: https://doc.qt.io/qtforpython/
+Лицензия: GNU Lesser General Public License v3.0 (PySide6 также доступен под GPL-2.0/GPL-3.0 и
+коммерческой лицензией; УЛЕЙ.0 использует его на условиях LGPL-3.0).
+
+Эта программа использует библиотеки Qt и PySide6 «как есть», без изменений, в виде отдельных
+динамических библиотек (DLL/.so), поставляемых вместе с программой. Согласно LGPL-3.0:
+ • вы вправе заменить эти библиотеки своей (изменённой или другой) версией, совместимой по
+   интерфейсу, и запускать программу с ней;
+ • исходный код Qt и PySide6 доступен по адресам:
+   https://code.qt.io/  ·  https://download.qt.io/official_releases/QtForPython/
+ • полный текст лицензии: файл licenses/LGPL-3.0.txt в составе программы, либо
+   https://www.gnu.org/licenses/lgpl-3.0.html (а также GPL-3.0: https://www.gnu.org/licenses/gpl-3.0.html)
+
+Qt — торговая марка The Qt Company Ltd. Программа не одобрена и не поддерживается Qt.
+
+================================================================================
+2. pyserial — BSD License
+================================================================================
+Автор: Chris Liechti. Сайт: https://github.com/pyserial/pyserial
+Лицензия: BSD (3-clause), текст ниже (раздел «Текст BSD 3-Clause»).
+
+================================================================================
+3. python-osc — Unlicense (общественное достояние)
+================================================================================
+Автор: attwad. Сайт: https://pypi.org/project/python-osc/
+Лицензия: The Unlicense — https://unlicense.org/ (программа передана в общественное достояние).
+
+================================================================================
+4. buttplug (buttplug-py, клиент протокола Buttplug) — BSD 3-Clause
+================================================================================
+Проект: Buttplug / buttplug-py. Сайт: https://github.com/buttplugio/buttplug-py
+Лицензия: BSD 3-Clause (см. файл LICENSE в репозитории проекта).
+
+================================================================================
+5. Intiface Engine (и Intiface Central, если поставляется) — BSD 3-Clause
+================================================================================
+Copyright (c) 2016-2026, Nonpolynomial Labs, LLC.
+Сайт: https://github.com/intiface/intiface-engine · https://github.com/intiface/intiface-central
+Лицензия: BSD 3-Clause (текст ниже).
+Запускается программой УЛЕЙ.0 как отдельная подпрограмма. В поставку не входит
+
+================================================================================
+6. Python (среда выполнения, если встроена в exe) — PSF License
+================================================================================
+Copyright (c) 2001 и далее Python Software Foundation. Все права защищены.
+Лицензия: Python Software Foundation License — https://docs.python.org/3/license.html
+
+================================================================================
+Текст BSD 3-Clause (применяется к разделам 2, 4, 5; подставляется Copyright соответствующего автора)
+================================================================================
+Redistribution and use in source and binary forms, with or without modification, are permitted
+provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and
+   the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions
+   and the following disclaimer in the documentation and/or other materials provided with the
+   distribution.
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse
+   or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR
+CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
+THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
