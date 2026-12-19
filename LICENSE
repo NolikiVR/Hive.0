@@ -1,21 +1,97 @@
-MIT License
+УЛЕЙ.0 (Hive.0) — Лицензионное соглашение с конечным пользователем (бесплатная проприетарная лицензия)
+Версия 1.0 · Copyright (c) 2026 ОЭЛ «Нолики ВР». Все права защищены.
 
-Copyright (c) 2026 Noliki
+Скачивая, устанавливая или используя программу УЛЕЙ.0, вы принимаете условия ниже.
+Если вы с ними не согласны, не используйте Программу.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. ПРАВО ИСПОЛЬЗОВАНИЯ
+   Автор даёт вам неисключительную, безвозмездную, бессрочную, не подлежащую передаче лицензию
+   использовать Программу на любом числе ваших устройств в личных и коммерческих целях
+   (в том числе при стримах и в видеоконтенте), без ограничения по территории.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. РАСПРОСТРАНЕНИЕ
+   Вы можете свободно и бесплатно передавать другим людям неизменённые копии Программы в том виде,
+   в котором она получена от автора, вместе с этим файлом.
+   Запрещено: продавать Программу или её копии, брать плату за доступ к ней, включать её в платные
+   сборки, подписки и сервисы, а также выдавать изменённые версии за оригинал или за продукт автора.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. ОГРАНИЧЕНИЯ
+   Если иное не разрешено обязательными нормами права (например, право на декомпиляцию в целях
+   совместимости), вы не вправе: изменять Программу, декомпилировать, дизассемблировать и иным
+   образом восстанавливать исходный код; снимать или обходить технические ограничения, проверки
+   лицензии и защиту платных функций; удалять сведения об авторе и права.
+
+4. ПЛАТНЫЕ ФУНКЦИИ
+   Автор может предоставлять дополнительные функции по подписке или за вознаграждение (например,
+   через Patreon, Boosty или иные сервисы). Доступ к ним предоставляется лично вам, не подлежит
+   передаче, перепродаже и совместному использованию, и может быть прекращён по окончании подписки
+   или при нарушении настоящего соглашения. Условия таких функций могут быть уточнены отдельно.
+
+5. ПРАВА АВТОРА
+   Программа не продаётся, а лицензируется. Все права на Программу, название «УЛЕЙ.0», «Hive.0»,
+   логотипы и оформление принадлежат автору и не передаются вам, кроме прямо указанных здесь.
+
+6. СТОРОННИЕ КОМПОНЕНТЫ
+   Программа использует сторонние библиотеки и компоненты (в том числе Qt/PySide6, pyserial,
+   python-osc, buttplug, intiface-engine), которые распространяются на условиях собственных лицензий.
+   Их перечень и тексты лицензий находятся в файле THIRD_PARTY_NOTICES.txt (https://github.com/NolikiVR/Hive.0/blob/main/THIRD_PARTY_NOTICES.txt). На эти компоненты
+   настоящее соглашение не распространяется: они остаются под своими лицензиями, включая
+   право получить их исходный код и заменить библиотеки Qt там, где это предусмотрено LGPL.
+
+7. АППАРАТНАЯ БЕЗОПАСНОСТЬ
+   Программа управляет физическими устройствами (вибромоторами, приводами, игрушками). Вы
+   используете её на свой риск, соблюдаете инструкции производителей устройств и несёте
+   ответственность за безопасность их применения, в том числе за настройки силы и хода. 
+   Использование программы подразумевает достижение пользователем совершеннолетия
+
+8. ОТСУТСТВИЕ ГАРАНТИЙ
+   ПРОГРАММА ПРЕДОСТАВЛЯЕТСЯ «КАК ЕСТЬ», БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, В ТОМ
+   ЧИСЛЕ ГАРАНТИЙ ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ, БЕЗОШИБОЧНОЙ И НЕПРЕРЫВНОЙ РАБОТЫ, ОТСУТСТВИЯ
+   ВРЕДА УСТРОЙСТВАМ, ДАННЫМ И ЗДОРОВЬЮ.
+
+9. ОГРАНИЧЕНИЕ ОТВЕТСТВЕННОСТИ
+   В МАКСИМАЛЬНО ДОПУСТИМОЙ ЗАКОНОМ СТЕПЕНИ АВТОР НЕ НЕСЁТ ОТВЕТСТВЕННОСТИ ЗА ПРЯМОЙ ИЛИ КОСВЕННЫЙ
+   УЩЕРБ, ПОТЕРЮ ДАННЫХ, ПОВРЕЖДЕНИЕ УСТРОЙСТВ ИЛИ ВРЕД ЗДОРОВЬЮ, ВОЗНИКШИЙ ПРИ ИСПОЛЬЗОВАНИИ ИЛИ
+   НЕВОЗМОЖНОСТИ ИСПОЛЬЗОВАНИЯ ПРОГРАММЫ. Это не ограничивает ответственность, которую по закону
+   нельзя исключить.
+
+10. ПРЕКРАЩЕНИЕ
+   Соглашение действует, пока вы соблюдаете его условия. При нарушении ваши права прекращаются, и
+   вы обязаны удалить все копии Программы.
+
+11. ПРОЧЕЕ
+   Недействительность отдельного пункта не отменяет остальные. Автор вправе выпускать новые версии
+   соглашения; к новым версиям Программы применяется соглашение, поставляемое с ними.
+   Связь с автором: https://t.me/noliki_vr · https://github.com/NolikiVR/Hive.0
+
+Исходный код прошивок для устройств (трансмиттер, ITA, LTA), если он опубликован в отдельном
+каталоге или репозитории, распространяется на условиях лицензии, указанной в этом каталоге, и
+настоящим соглашением не регулируется.
+
+================================================================================
+ENGLISH SUMMARY (the Russian text above is the authoritative version)
+================================================================================
+
+ULEY.0 (Hive.0) — End User License Agreement (free proprietary software). Copyright (c) 2026
+OEL "Noliki VR". All rights reserved.
+
+1. Use. You get a non-exclusive, free, perpetual, non-transferable licence to use the Program on any
+   number of your devices, for personal and commercial purposes (including streaming/content).
+2. Distribution. You may share unmodified copies of the Program for free, together with this file.
+   You may NOT sell it, charge for access, bundle it into paid products/services, or pass modified
+   versions off as the original or as the author's product.
+3. Restrictions. Except where mandatory law allows (e.g. decompilation for interoperability), you may
+   not modify, decompile, disassemble or reverse engineer the Program, bypass licence checks or the
+   protection of paid features, or remove author notices.
+4. Paid features. Optional paid features (e.g. via Patreon or Boosty) are licensed to you personally,
+   are non-transferable, may not be resold or shared, and may end with the subscription or on breach.
+5. Ownership. The Program is licensed, not sold. All rights, names and logos remain with the author.
+6. Third-party components (Qt/PySide6, pyserial, python-osc, buttplug, intiface-engine, ...) stay under
+   their own licences, listed in THIRD_PARTY_NOTICES.txt; this agreement does not apply to them.
+7. Safety. The Program controls physical devices. You use it at your own risk and are responsible for
+   safe settings and following device manufacturers' instructions.
+8. No warranty. THE PROGRAM IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+9. Limitation of liability. TO THE MAXIMUM EXTENT PERMITTED BY LAW THE AUTHOR IS NOT LIABLE FOR ANY
+   DAMAGES, DATA LOSS, DEVICE DAMAGE OR PERSONAL INJURY ARISING FROM USE OF THE PROGRAM.
+10. Termination. The licence ends automatically if you breach these terms; delete all copies then.
+11. Firmware published in a separate directory/repository is governed by the licence stated there.
