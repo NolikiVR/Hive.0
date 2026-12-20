@@ -1,4 +1,4 @@
-# Матка - `Модуль Аппаратной Трансляции Команд Актюаторам`
+# МАТКА - `Модуль Аппаратной Трансляции Команд Актюаторам`
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/Queen/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/Queen/README.md)
 
@@ -125,7 +125,7 @@
 
 1. Подключите прошитый донгл в USB-порт ПК
 2. Запустите сервер `УЛЕЙ.0`
-3. Сервер автоматически найдёт нужный COM-порт по паре `PING_TRANSMITTER` → `PONG_TRANSMITTER_OK`. В логе появится строка вида:
+3. Сервер автоматически найдёт нужный COM-порт по паре `PING_TRANSMITTER` -> `PONG_TRANSMITTER_OK`. В логе появится строка вида:
    ```text
    Донгл подсоединен: COM3
    ```
