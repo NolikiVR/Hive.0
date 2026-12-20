@@ -1,5 +1,5 @@
-[README.md](https://github.com/user-attachments/files/36587540/README.md)
-# УЛЕЙ.0
+<img width="1240" height="328" alt="image" src="https://github.com/user-attachments/assets/cd731a42-50d7-462b-82a4-db5cccdc47c3" />
+
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/README.md)
 
