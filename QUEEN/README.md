@@ -1,6 +1,6 @@
 # МАТКА - `Модуль Аппаратной Трансляции Команд Актюаторам`
 
-[EN](https://github.com/NolikiVR/Hive.0/blob/main/Queen/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/Queen/README.md)
+[EN](https://github.com/NolikiVR/Hive.0/blob/main/QUEEN/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/QUEEN/README.md)
 
 Компактный USB-BLE передатчик с открытой прошивкой на стеке **NimBLE (`<NimBLEDevice.h>`)**, работающий как радиомост между сервером **УЛЕЙ.0** и всеми тактильными точками проекта: **"Пчёлками" (`ITA`)** и **"Трутнями" (`LTA`)**
 
