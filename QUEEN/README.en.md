@@ -1,6 +1,6 @@
 # QUEEN - `Quick Unified Emitter for External Nodes`
 
-[EN](https://github.com/NolikiVR/Hive.0/blob/main/Queen/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/Queen/README.md)
+[EN](https://github.com/NolikiVR/Hive.0/blob/main/QUEEN/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/QUEEN/README.md)
 
 Compact USB-BLE transmitter with open-source firmware built on the **NimBLE (`<NimBLEDevice.h>`)** stack, acting as the radio bridge between the **HIVE.0** server and all tactile nodes in the project: **Bee (`ITA-XXXXXX`)** and **Dog-Bee (`LTA-XXXXXX`)**.
 
