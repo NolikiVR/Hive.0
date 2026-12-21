@@ -1,6 +1,6 @@
 # An open letter to developers of intimate toys (Lovense as an example), haptic devices, and interactive games: how I tried to reconcile linear actuators with reality
 
-[EN](https://github.com/NolikiVR/Hive.0/blob/LETTER/LETTER.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/LETTER/LETTER.md)
+[EN](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.md)
 
 **From:** developer of the "УЛЕЙ.0" (`HIVE.0`) project, UX researcher, and engineer at heart  
 **To:** the engineering team and product management at **Lovense**, interactive game development studios (in particular Cock Hero and Beat Banger), and modders building integrations via Buttplug/Intiface  
@@ -209,3 +209,4 @@ My contacts:
 ---
 
 *This open letter was prepared based on real tests and live logs from the "УЛЕЙ.0" (`HIVE.0`) project. All coincidences are coincidental. Let's make the user experience even better.*
+Apologies for the translation; I used a translation tool. In case of any inaccuracies, please refer to the original message
