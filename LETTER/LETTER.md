@@ -1,6 +1,6 @@
 # Открытое письмо разработчикам интимных игрушек (на примере компании Lovense), тактильных устройств и разработчикам интерактивных игр: как я пытался подружить линейный привод с реальностью
 
-[EN](https://github.com/NolikiVR/Hive.0/blob/LETTER/LETTER.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/LETTER/LETTER.md)
+[EN](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.md)
 
  - **От кого:** разработчик проекта «УЛЕЙ.0» (`Hive.0`), исследователь пользовательского опыта и инженер по зову сердца
  - **Кому:** инженерной команде и продуктовому менеджменту **Lovense**, студиям-разработчикам интерактивных игр (в частности Cock Hero и Beat Banger) и мододелам интеграций через Buttplug/Intiface
