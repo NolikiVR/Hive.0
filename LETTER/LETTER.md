@@ -1,4 +1,4 @@
-# Открытое письмо разработчикам интимных игрушек (в примере компании Lovense) и разработчикам интерактивных игр: как я пытался подружить линейный привод с реальностью
+# Открытое письмо разработчикам интимных игрушек (на примере компании Lovense), тактильных устройств и разработчикам интерактивных игр: как я пытался подружить линейный привод с реальностью
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/LETTER/LETTER.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/LETTER/LETTER.md)
 
@@ -32,7 +32,7 @@
 
 **Добрая часть кода вообще не должна была существовать**. Она появилась исключительно как серия костылей от ограничений API, физических ограничений устройства и лени разработчиков игр
 
-<img width="1177" height="688" alt="image" src="https://github.com/user-attachments/assets/b7c3b23d-1f57-43c7-9d24-a751f0d09299" />
+<img width="1177" height="688" alt="интерфейс УЛЕЙ.0" src="https://github.com/user-attachments/assets/b7c3b23d-1f57-43c7-9d24-a751f0d09299" />
 
 ---
 
@@ -40,7 +40,7 @@
 
 Прежде чем переходить к списку претензий, вот общая схема того, через что проходит одна обычная команда `LinearCmd` от игры до мотора Solace Pro в финальной версии `SolaceWorker`:
 
-<img width="1714" height="2090" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/8537acd7-706e-4e42-986b-752d629cc510" />
+<img width="1714" height="2090" alt="diagram" src="https://github.com/user-attachments/assets/8537acd7-706e-4e42-986b-752d629cc510" />
 
 ---
 
