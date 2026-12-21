@@ -2,9 +2,9 @@
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.md)
 
-**From:** developer of the "УЛЕЙ.0" (`HIVE.0`) project, UX researcher, and engineer at heart  
-**To:** the engineering team and product management at **Lovense**, interactive game development studios (in particular Cock Hero and Beat Banger), and modders building integrations via Buttplug/Intiface  
-**Subject:** anatomy of the architectural limitations of the Lovense Standard API, a chronicle of fighting for every millimeter of stroke, complaints about game pattern quality, and a proposal for collaboration
+ - **From:** developer of the "УЛЕЙ.0" (`HIVE.0`) project, UX researcher, and engineer at heart  
+ - **To:** the engineering team and product management at **Lovense**, interactive game development studios (in particular Cock Hero and Beat Banger), and modders building integrations via Buttplug/Intiface  
+ - **Subject:** anatomy of the architectural limitations of the Lovense Standard API, a chronicle of fighting for every millimeter of stroke, complaints about game pattern quality, and a proposal for collaboration
 
 ---
 
