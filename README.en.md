@@ -113,6 +113,8 @@ If neither is nearby, the program works without BLE devices, or connects to an I
 
 ## Interface
 
+<img width="1180" height="688" alt="interface" src="https://github.com/user-attachments/assets/3558c510-24b8-42ba-8a99-b41226e303f0" />
+
 **Left panel** — logo, name, community link, status indicators and event log
 
 | Indicator | Meaning |
@@ -136,6 +138,8 @@ If neither is nearby, the program works without BLE devices, or connects to an I
 
 **Program settings**
 
+<img width="498" height="684" alt="image" src="https://github.com/user-attachments/assets/d12e1644-8562-4313-8439-32141dd72d11" />
+
 | Parameter | Description |
 |---|---|
 | Theme | Light (default) or dark |
@@ -146,6 +150,8 @@ If neither is nearby, the program works without BLE devices, or connects to an I
 
 **About**
 
+<img width="438" height="354" alt="image" src="https://github.com/user-attachments/assets/cd3e2162-361f-4a4b-95b0-2d8079a820a3" />
+
 - links to the project, community, support
 - **"Check for updates"** - compares the version with the latest GitHub release and shows a download link if a newer one exists
 - **"Save report"** - saves a dump to `ulei-report.txt` for support (see [below](#settings-file-and-support-report)).
@@ -153,6 +159,8 @@ If neither is nearby, the program works without BLE devices, or connects to an I
 ## Device types and settings
 
 ### ITA / LTA devices (via dongle)
+
+<img width="649" height="302" alt="image" src="https://github.com/user-attachments/assets/b78ec5fc-1d4c-4af2-8a3c-9e69fccd30d2" />
 
 Device ID format `ITA-XXXXXX`. The program assigns each a short address (`ASSIGN`) and then sends commands: group (`MULTI`, several addresses with the same transmitted power) or single
 
@@ -167,9 +175,13 @@ Device ID format `ITA-XXXXXX`. The program assigns each a short address (`ASSIGN
 
 ### BLE devices (via Buttplug)
 
+<img width="648" height="508" alt="image" src="https://github.com/user-attachments/assets/4069a527-c0bb-4b4a-a6d1-a471bbe7f843" />
+
 Connected through the Buttplug engine and configured the same way: zone, strength, dead zone. The program remembers the device "fingerprint": how many motors it has, what output types, number of steps and whether it has a battery. It also uses it to describe the device to games
 
 ### Solace Pro
+
+<img width="650" height="592" alt="image" src="https://github.com/user-attachments/assets/598262cd-d375-48c4-97fe-da47b5f399ca" />
 
 In BLE mode functionality was extremely limited, so the connection method was changed and it connects as a positioning device, so the settings are different
 
@@ -181,13 +193,13 @@ In BLE mode functionality was extremely limited, so the connection method was ch
 | Delay buffer, ms (0–3000, default 200) | A constant delay setting to speed up movement relative to the game. Needed so the command queue on the device keeps up with game commands: more is smoother but later. Not used for OSC |
 | Full stroke time 0 to 100, ms (40–1000) | Physical speed of the rod. Strokes faster than this limit are stretched (empirically default 310) |
 
-**How position works.** The dead zone cuts off minimum and maximum values, then the OSC window is stretched over the chosen stroke limit. Solace Pro has no separate strength setting: depth is set by stroke
-
-**Game commands.** The Lovense `Position` command has no duration, so for games with stroke time the program uses `PatternV2`: each stroke is distributed over the received time and queued on the device right after the previous one (start = end of previous), all movement is shifted by the "delay buffer". The Lovense API drops commands shorter than 100 ms, so overly fast series are merged: the range stays full, extreme points alternate, but the phase may shift, though it recovers after the series ends. The OSC signal (no duration) goes as a normal `Position` with a ~60 ms pause
+A detailed description of the API protocol will be provided later. The operating principle is described in detail in /LETTER
 
 **Link diagnostics.** If the API log is enabled, once every 3 seconds a line like `[API] Solace in 3 s: sent N (X/s), response A/B ms (average/max)` is written to the log. A large response (over 150) means Lovense Remote is the latency bottleneck (>150 response from server, device motor delay and artificial delay between commands will already be >500, which is already noticeable)
 
 ## Battery test
+
+<img width="526" height="300" alt="image" src="https://github.com/user-attachments/assets/70c34994-0433-4cd5-ae6a-2ef07a9f6e9e" />
 
 For ITA/LTA devices, the device settings (gear) have a **"Battery test…"** button. It opens a separate window where you can test a device setup for runtime in active mode
 
