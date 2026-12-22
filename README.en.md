@@ -344,7 +344,8 @@ Make sure the "Intiface" indicator is lit and the device is on and not occupied 
 - Boosty: <https://boosty.to/nolikivr>
 - Patreon: <https://www.patreon.com/cw/noliki_vr>
 - Donation Alerts: <https://dalink.to/noliki_vr>
-
+- YouTube: <https://www.youtube.com/@NolikiVR>
+  
 **License:** [License](https://github.com/NolikiVR/Hive.0/blob/main/LICENSE)
 
 ---
