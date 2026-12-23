@@ -46,6 +46,7 @@ HIVE sits in the middle and brings everything into one window:
 - distributes the signal to all connected devices at once, applying its own rules and settings policy for each: strength, dead zone, stroke limit, etc.
 
 **One program, one set of settings, any devices**
+Demonstration on [YouTube](https://www.youtube.com/watch?v=jKqfowoxnH0) 
 
 ## Features
 
