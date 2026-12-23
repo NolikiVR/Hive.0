@@ -48,6 +48,7 @@
 
 **Одна программа, один набор настроек, любые устройства**
 Демонстрация перечня устройств выложена на [YouTube](https://www.youtube.com/watch?v=jKqfowoxnH0) 
+Узнать цены и собрать сетап можно в [конструкторе](https://hive.noliki-lab.ru)
 
 ## Возможности
 
@@ -346,7 +347,7 @@
 - Patreon: <https://www.patreon.com/cw/noliki_vr>
 - Donation Alerts: <https://dalink.to/noliki_vr>
 - YouTube: <https://www.youtube.com/@NolikiVR>
-
+- Конструктор прошивок устройств: <https://hive.noliki-lab.ru>
 **Лицензия:** [License](https://github.com/NolikiVR/Hive.0/blob/main/LICENSE)
 
 ---
