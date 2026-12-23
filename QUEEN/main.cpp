@@ -27,7 +27,7 @@ const String PONG_RESPONSE = "PONG_TRANSMITTER_OK";   // Ответ, подтв�
 #define MFG_ID_HI           0xFF
 
 const unsigned long TX_GUARD_MS        = 300;   // Через сколько мс тишины после последнего пакета гасить рекламу
-const unsigned long PKT_HOLD_MS        = 30;    // Сколько пакет держится в эфире, прежде чем его сменит следующий из очереди
+const unsigned long PKT_HOLD_MS        = 60;    // Сколько пакет держится в эфире (~3 пакета при 20 мс интервале — надёжнее попадает в окно сканирования)
 const unsigned long DISCOVERY_DEDUP_MS = 500;   // Интервал подавления повторных DISCOVERY от одного и того же GUID
 
 const uint8_t Q_SIZE        = 32;               // Глубина очереди исходящих BLE-пакетов (по 20 байт)
