@@ -1,0 +1,173 @@
+{
+  "id": "queen",
+  "title": "Матка (QUEEN)",
+  "subtitle": "USB-BLE донгл-трансмиттер для «Пчёлок» и «Трутней»",
+  "readme_url": "https://github.com/NolikiVR/Hive.0/blob/main/QUEEN/README.md",
+  "base": "base.cpp",
+  "boards": [
+    {
+      "id": "esp32_dev",
+      "title": "ESP32 (DevKit / WROOM / WROVER)",
+      "badge": "Рекомендуем",
+      "price": "$2.00–10.20",
+      "note": "Самый беспроблемный вариант: аппаратный USB-UART, стабильный COM-порт, отличная антенна.",
+      "file": "boards/esp32_dev.cpp",
+      "flash_guide": "guides/flash_esp32_uart.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32%20DevKit%20WROOM"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32%20DevKit%20WROOM"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32%20DevKit%20WROOM"
+        }
+      ],
+      "pio_board": "Espressif ESP32 Dev Module (esp32dev)",
+      "pio_platform": "Espressif 32",
+      "battery_guide": "### Питание (для новичков)\nАккумулятор **не нужен** — Матка работает как USB-флешка и питается напрямую от USB-порта компьютера через полноценный **USB data-кабель** (кабель «только для зарядки» без линий данных не подойдёт)."
+    },
+    {
+      "id": "esp32_c3",
+      "title": "ESP32-C3 Super Mini",
+      "badge": "Компакт",
+      "price": "$2.50–6.90",
+      "note": "Маленький и дешёвый, нужны флаги USB CDC On Boot (уже в platformio.ini).",
+      "file": "boards/esp32_c3.cpp",
+      "flash_guide": "guides/flash_esp32_native_usb.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32-C3%20Super%20Mini"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32-C3%20Super%20Mini"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32-C3%20Super%20Mini"
+        }
+      ],
+      "pio_board": "WEMOS LOLIN C3 Mini (lolin_c3_mini)",
+      "pio_platform": "Espressif 32",
+      "battery_guide": "### Питание (для новичков)\nАккумулятор **не нужен** — Матка работает как USB-флешка и питается напрямую от USB-порта компьютера через полноценный **USB data-кабель** (кабель «только для зарядки» без линий данных не подойдёт)."
+    },
+    {
+      "id": "esp32_h2",
+      "title": "ESP32-H2",
+      "badge": "Без Wi-Fi",
+      "price": "$4.00–7.00",
+      "note": "Минимум помех в диапазоне 2.4 ГГц.",
+      "file": "boards/esp32_h2.cpp",
+      "flash_guide": "guides/flash_esp32_uart.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32-H2%20Mini"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32-H2%20Mini"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32-H2%20Mini"
+        }
+      ],
+      "pio_board": "ESP32-H2 DevKitM-1 (esp32-h2-devkitm-1)",
+      "pio_platform": "Espressif 32",
+      "battery_guide": "### Питание (для новичков)\nАккумулятор **не нужен** — Матка работает как USB-флешка и питается напрямую от USB-порта компьютера через полноценный **USB data-кабель** (кабель «только для зарядки» без линий данных не подойдёт)."
+    },
+    {
+      "id": "esp32_c6",
+      "title": "ESP32-C6",
+      "badge": "RISC-V",
+      "price": "$4.90–6.20",
+      "note": "Современный RISC-V, работает с NimBLE.",
+      "file": "boards/esp32_c6.cpp",
+      "flash_guide": "guides/flash_esp32_uart.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32-C6%20DevKit"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32-C6%20DevKit"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32-C6%20DevKit"
+        }
+      ],
+      "pio_board": "ESP32-C6 DevKitC-1 (esp32-c6-devkitc-1)",
+      "pio_platform": "Espressif 32",
+      "battery_guide": "### Питание (для новичков)\nАккумулятор **не нужен** — Матка работает как USB-флешка и питается напрямую от USB-порта компьютера через полноценный **USB data-кабель** (кабель «только для зарядки» без линий данных не подойдёт)."
+    },
+    {
+      "id": "esp32_s3",
+      "title": "ESP32-S3",
+      "badge": "Нативный USB",
+      "price": "$2.85–13.24",
+      "note": "Избыточно мощная для донгла, берите если уже есть в наличии.",
+      "file": "boards/esp32_s3.cpp",
+      "flash_guide": "guides/flash_esp32_native_usb.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32-S3%20Zero"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32-S3%20Zero"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32-S3%20Zero"
+        }
+      ],
+      "pio_board": "Espressif ESP32-S3-DevKitC-1 (esp32-s3-devkitc-1)",
+      "pio_platform": "Espressif 32",
+      "battery_guide": "### Питание (для новичков)\nАккумулятор **не нужен** — Матка работает как USB-флешка и питается напрямую от USB-порта компьютера через полноценный **USB data-кабель** (кабель «только для зарядки» без линий данных не подойдёт)."
+    }
+  ],
+  "peripheral_label": null,
+  "peripherals": [],
+  "presets": {
+    "cheapest": {
+      "board": "esp32_dev",
+      "peripheral": null,
+      "note": "ESP32 DevKit / WROOM — дешёвый и самый стабильный"
+    },
+    "efficient": {
+      "board": "esp32_h2",
+      "peripheral": null,
+      "note": "ESP32-H2 — без Wi-Fi, минимальное потребление BLE"
+    },
+    "tested": {
+      "board": "esp32_dev",
+      "peripheral": null,
+      "note": "Сборка автора с GitHub: ESP32 DevKit (аппаратный USB-UART)"
+    }
+  }
+}
