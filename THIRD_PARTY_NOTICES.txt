@@ -42,7 +42,7 @@ Qt — торговая марка The Qt Company Ltd. Программа не �
 Лицензия: BSD 3-Clause (см. файл LICENSE в репозитории проекта).
 
 ================================================================================
-5. Intiface Engine (и Intiface Central, если поставляется) — BSD 3-Clause
+5. Intiface Engine — BSD 3-Clause
 ================================================================================
 Copyright (c) 2016-2026, Nonpolynomial Labs, LLC.
 Сайт: https://github.com/intiface/intiface-engine · https://github.com/intiface/intiface-central
@@ -50,7 +50,7 @@ Copyright (c) 2016-2026, Nonpolynomial Labs, LLC.
 Запускается программой УЛЕЙ.0 как отдельная подпрограмма. В поставку не входит
 
 ================================================================================
-6. Python (среда выполнения, если встроена в exe) — PSF License
+6. Python — PSF License
 ================================================================================
 Copyright (c) 2001 и далее Python Software Foundation. Все права защищены.
 Лицензия: Python Software Foundation License — https://docs.python.org/3/license.html
