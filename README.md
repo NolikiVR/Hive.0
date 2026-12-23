@@ -5,7 +5,7 @@
 
 **Узел Локальной Единой Интеграции Кинестетики** - программа сервер, которая превращает данные из игр в тактильные ощущения на самых разных устройствах: самодельных хаптик "пчёлках" (техническое название **[ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA)**), линейных приводах "трутнях" (техническое название **[LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA)**), Ble-устройствах через buttplug протокол и Solace Pro через Lovense Remote или напрямую по BLE (с позывными "шершень")
 
-Автор: ОЭЛ «Нолики ВР» · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr)
+Автор: ОЭЛ «Нолики ВР» · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr) · [Сайт](https://noliki-lab.ru)
 
 ---
 
