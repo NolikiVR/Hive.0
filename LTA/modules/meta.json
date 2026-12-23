@@ -1,0 +1,323 @@
+{
+  "id": "lta",
+  "title": "Трутень (LTA)",
+  "subtitle": "Контроллер линейного привода (H-мост, 2 канала ШИМ)",
+  "readme_url": "https://github.com/NolikiVR/Hive.0/blob/main/LTA/README.md",
+  "base": "base.cpp",
+  "boards": [
+    {
+      "id": "esp32_c3",
+      "title": "ESP32-C3 Super Mini",
+      "badge": "Родная",
+      "price": "$2.50–6.90",
+      "note": "Работает из коробки, компактная, дешёвая, 6 каналов LEDC.",
+      "file": "boards/esp32_c3.cpp",
+      "flash_guide": "guides/flash_esp32.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32-C3%20Super%20Mini"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32-C3%20Super%20Mini"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32-C3%20Super%20Mini"
+        }
+      ],
+      "pio_board": "WEMOS LOLIN C3 Mini (lolin_c3_mini)",
+      "pio_platform": "Espressif 32",
+      "pins": {
+        "RPWM": "GPIO4",
+        "LPWM": "GPIO5",
+        "R_EN": "GPIO2",
+        "L_EN": "GPIO3",
+        "VCC": "3V3 платы",
+        "GND": "GND платы",
+        "LED": "GPIO8 (встроенный)"
+      },
+      "battery_guide": "### Куда подключать питание / аккумулятор (для новичков)\nУ линейного привода **два отдельных питания** — силовое (для мотора) и логическое (для платы ESP32):\n1. **Силовое питание мотора (12 В / 24 В от БП или АКБ 3S/4S/6S):**\n   - **Плюс (`+` / красный)** → силовая клемма **`+` / `B+` / `VM`** на драйвере двигателя *(через выключатель или кнопку аварийного отключения)*.\n   - **Минус (`−` / чёрный)** → силовая клемма **`−` / `B−` / `GND`** на драйвере двигателя.\n2. **Питание самой платы {{BOARD_TITLE}}:**\n   - Самый простой вариант: подключить плату через USB-C/Micro-USB от обычной зарядки 5 В (или повербанка).\n   - Автономный вариант: от того же БП/АКБ 12–24 В через понижающий модуль **DC-DC Buck (12–24 В → 5 В)** подключить **`OUT+` (5 В)** к пину **`5V` / `VIN`** платы и **`OUT−`** к пину **`GND`** платы.\n3. **Обязательно проверь общую землю:** пин **`GND` платы** должен быть соединён с **`GND` логики драйвера** и минусом питания, иначе ШИМ-сигналы работать не будут!\n4. **Никогда** не подавай 12 В или 24 В напрямую на пины `3V3`, `5V` или `GPIO` платы — она сгорит мгновенно."
+    },
+    {
+      "id": "esp32_wroom",
+      "title": "ESP32 (WROOM / DevKit)",
+      "badge": "16 каналов ШИМ",
+      "price": "$2.00–10.20",
+      "note": "Классическая плата с запасом пинов и стабильным USB-UART.",
+      "file": "boards/esp32_wroom.cpp",
+      "flash_guide": "guides/flash_esp32.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32%20DevKit%20WROOM"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32%20DevKit%20WROOM"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32%20DevKit%20WROOM"
+        }
+      ],
+      "pio_board": "Espressif ESP32 Dev Module (esp32dev)",
+      "pio_platform": "Espressif 32",
+      "pins": {
+        "RPWM": "GPIO25",
+        "LPWM": "GPIO26",
+        "R_EN": "GPIO27",
+        "L_EN": "GPIO14",
+        "VCC": "3V3 (или 5V/VIN)",
+        "GND": "GND платы",
+        "LED": "GPIO2 (встроенный)"
+      },
+      "battery_guide": "### Куда подключать питание / аккумулятор (для новичков)\nУ линейного привода **два отдельных питания** — силовое (для мотора) и логическое (для платы ESP32):\n1. **Силовое питание мотора (12 В / 24 В от БП или АКБ 3S/4S/6S):**\n   - **Плюс (`+` / красный)** → силовая клемма **`+` / `B+` / `VM`** на драйвере двигателя *(через выключатель или кнопку аварийного отключения)*.\n   - **Минус (`−` / чёрный)** → силовая клемма **`−` / `B−` / `GND`** на драйвере двигателя.\n2. **Питание самой платы {{BOARD_TITLE}}:**\n   - Самый простой вариант: подключить плату через USB-C/Micro-USB от обычной зарядки 5 В (или повербанка).\n   - Автономный вариант: от того же БП/АКБ 12–24 В через понижающий модуль **DC-DC Buck (12–24 В → 5 В)** подключить **`OUT+` (5 В)** к пину **`5V` / `VIN`** платы и **`OUT−`** к пину **`GND`** платы.\n3. **Обязательно проверь общую землю:** пин **`GND` платы** должен быть соединён с **`GND` логики драйвера** и минусом питания, иначе ШИМ-сигналы работать не будут!\n4. **Никогда** не подавай 12 В или 24 В напрямую на пины `3V3`, `5V` или `GPIO` платы — она сгорит мгновенно."
+    },
+    {
+      "id": "esp32_c6",
+      "title": "ESP32-C6",
+      "badge": "RISC-V",
+      "price": "$4.90–6.20",
+      "note": "Свежий RISC-V с тем же LEDC API.",
+      "file": "boards/esp32_c6.cpp",
+      "flash_guide": "guides/flash_esp32.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32-C6%20DevKit"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32-C6%20DevKit"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32-C6%20DevKit"
+        }
+      ],
+      "pio_board": "ESP32-C6 DevKitC-1 (esp32-c6-devkitc-1)",
+      "pio_platform": "Espressif 32",
+      "pins": {
+        "RPWM": "GPIO4",
+        "LPWM": "GPIO5",
+        "R_EN": "GPIO2",
+        "L_EN": "GPIO3",
+        "VCC": "3V3 платы",
+        "GND": "GND платы",
+        "LED": "GPIO15"
+      },
+      "battery_guide": "### Куда подключать питание / аккумулятор (для новичков)\nУ линейного привода **два отдельных питания** — силовое (для мотора) и логическое (для платы ESP32):\n1. **Силовое питание мотора (12 В / 24 В от БП или АКБ 3S/4S/6S):**\n   - **Плюс (`+` / красный)** → силовая клемма **`+` / `B+` / `VM`** на драйвере двигателя *(через выключатель или кнопку аварийного отключения)*.\n   - **Минус (`−` / чёрный)** → силовая клемма **`−` / `B−` / `GND`** на драйвере двигателя.\n2. **Питание самой платы {{BOARD_TITLE}}:**\n   - Самый простой вариант: подключить плату через USB-C/Micro-USB от обычной зарядки 5 В (или повербанка).\n   - Автономный вариант: от того же БП/АКБ 12–24 В через понижающий модуль **DC-DC Buck (12–24 В → 5 В)** подключить **`OUT+` (5 В)** к пину **`5V` / `VIN`** платы и **`OUT−`** к пину **`GND`** платы.\n3. **Обязательно проверь общую землю:** пин **`GND` платы** должен быть соединён с **`GND` логики драйвера** и минусом питания, иначе ШИМ-сигналы работать не будут!\n4. **Никогда** не подавай 12 В или 24 В напрямую на пины `3V3`, `5V` или `GPIO` платы — она сгорит мгновенно."
+    },
+    {
+      "id": "esp32_s3",
+      "title": "ESP32-S3",
+      "badge": "Запас пинов",
+      "price": "$2.85–13.24",
+      "note": "8 каналов LEDC, нативный USB, удобно для концевиков и датчиков.",
+      "file": "boards/esp32_s3.cpp",
+      "flash_guide": "guides/flash_esp32.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32-S3%20Zero"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32-S3%20Zero"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32-S3%20Zero"
+        }
+      ],
+      "pio_board": "Espressif ESP32-S3-DevKitC-1 (esp32-s3-devkitc-1)",
+      "pio_platform": "Espressif 32",
+      "pins": {
+        "RPWM": "GPIO4",
+        "LPWM": "GPIO5",
+        "R_EN": "GPIO6",
+        "L_EN": "GPIO7",
+        "VCC": "3V3 платы",
+        "GND": "GND платы",
+        "LED": "GPIO48"
+      },
+      "battery_guide": "### Куда подключать питание / аккумулятор (для новичков)\nУ линейного привода **два отдельных питания** — силовое (для мотора) и логическое (для платы ESP32):\n1. **Силовое питание мотора (12 В / 24 В от БП или АКБ 3S/4S/6S):**\n   - **Плюс (`+` / красный)** → силовая клемма **`+` / `B+` / `VM`** на драйвере двигателя *(через выключатель или кнопку аварийного отключения)*.\n   - **Минус (`−` / чёрный)** → силовая клемма **`−` / `B−` / `GND`** на драйвере двигателя.\n2. **Питание самой платы {{BOARD_TITLE}}:**\n   - Самый простой вариант: подключить плату через USB-C/Micro-USB от обычной зарядки 5 В (или повербанка).\n   - Автономный вариант: от того же БП/АКБ 12–24 В через понижающий модуль **DC-DC Buck (12–24 В → 5 В)** подключить **`OUT+` (5 В)** к пину **`5V` / `VIN`** платы и **`OUT−`** к пину **`GND`** платы.\n3. **Обязательно проверь общую землю:** пин **`GND` платы** должен быть соединён с **`GND` логики драйвера** и минусом питания, иначе ШИМ-сигналы работать не будут!\n4. **Никогда** не подавай 12 В или 24 В напрямую на пины `3V3`, `5V` или `GPIO` платы — она сгорит мгновенно."
+    },
+    {
+      "id": "esp32_h2",
+      "title": "ESP32-H2",
+      "badge": "Без Wi-Fi",
+      "price": "$4.00–7.00",
+      "note": "Только BLE 5.4 + 802.15.4, минимум радиопомех.",
+      "file": "boards/esp32_h2.cpp",
+      "flash_guide": "guides/flash_esp32.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=ESP32-H2%20Mini"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=ESP32-H2%20Mini"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=ESP32-H2%20Mini"
+        }
+      ],
+      "pio_board": "ESP32-H2 DevKitM-1 (esp32-h2-devkitm-1)",
+      "pio_platform": "Espressif 32",
+      "pins": {
+        "RPWM": "GPIO4",
+        "LPWM": "GPIO5",
+        "R_EN": "GPIO2",
+        "L_EN": "GPIO3",
+        "VCC": "3V3 платы",
+        "GND": "GND платы",
+        "LED": "GPIO8"
+      },
+      "battery_guide": "### Куда подключать питание / аккумулятор (для новичков)\nУ линейного привода **два отдельных питания** — силовое (для мотора) и логическое (для платы ESP32):\n1. **Силовое питание мотора (12 В / 24 В от БП или АКБ 3S/4S/6S):**\n   - **Плюс (`+` / красный)** → силовая клемма **`+` / `B+` / `VM`** на драйвере двигателя *(через выключатель или кнопку аварийного отключения)*.\n   - **Минус (`−` / чёрный)** → силовая клемма **`−` / `B−` / `GND`** на драйвере двигателя.\n2. **Питание самой платы {{BOARD_TITLE}}:**\n   - Самый простой вариант: подключить плату через USB-C/Micro-USB от обычной зарядки 5 В (или повербанка).\n   - Автономный вариант: от того же БП/АКБ 12–24 В через понижающий модуль **DC-DC Buck (12–24 В → 5 В)** подключить **`OUT+` (5 В)** к пину **`5V` / `VIN`** платы и **`OUT−`** к пину **`GND`** платы.\n3. **Обязательно проверь общую землю:** пин **`GND` платы** должен быть соединён с **`GND` логики драйвера** и минусом питания, иначе ШИМ-сигналы работать не будут!\n4. **Никогда** не подавай 12 В или 24 В напрямую на пины `3V3`, `5V` или `GPIO` платы — она сгорит мгновенно."
+    }
+  ],
+  "peripheral_label": "Драйвер двигателя (H-мост / ШИМ)",
+  "peripherals": [
+    {
+      "id": "bts7960",
+      "title": "HW-039 / IBT-2 (BTS7960)",
+      "badge": "Родной · до 43 А",
+      "price": "$2.69–3.46",
+      "note": "5.5–27 В, огромный запас по току для быстрых линейных приводов.",
+      "file": "peripherals/bts7960.cpp",
+      "wiring_guide": "guides/wiring_bts7960.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=BTS7960%20HW-039%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=BTS7960%20HW-039%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=BTS7960%20HW-039%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80"
+        }
+      ]
+    },
+    {
+      "id": "drv8871",
+      "title": "DRV8871",
+      "badge": "Компакт · 3.6 А",
+      "price": "$7.50–16.80",
+      "note": "6.5–45 В, без отдельных EN — всего 2 сигнальных провода IN1/IN2.",
+      "file": "peripherals/drv8871.cpp",
+      "wiring_guide": "guides/wiring_drv8871.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=DRV8871%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%20%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8F"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=DRV8871%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%20%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8F"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=DRV8871%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%20%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8F"
+        }
+      ]
+    },
+    {
+      "id": "tb6612fng",
+      "title": "TB6612FNG",
+      "badge": "Мини · 1.2 А",
+      "price": "$4.50–9.80",
+      "note": "Только для слабых приводов 5–12 В до 1 А.",
+      "file": "peripherals/tb6612fng.cpp",
+      "wiring_guide": "guides/wiring_tb6612fng.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=TB6612FNG%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=TB6612FNG%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=TB6612FNG%20%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C"
+        }
+      ]
+    },
+    {
+      "id": "l298n",
+      "title": "L298N",
+      "badge": "Бюджет · 2 А",
+      "price": "$1.09–6.95",
+      "note": "Устаревший (греется, падение ~2 В), подходит для временного теста.",
+      "file": "peripherals/l298n.cpp",
+      "wiring_guide": "guides/wiring_l298n.md",
+      "links": [
+        {
+          "label": "AliExpress",
+          "store": "ali",
+          "url": "https://aliexpress.com/wholesale?SearchText=L298N%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%20%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8F"
+        },
+        {
+          "label": "Ozon",
+          "store": "ozon",
+          "url": "https://www.ozon.ru/search/?text=L298N%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%20%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8F"
+        },
+        {
+          "label": "Wildberries",
+          "store": "wb",
+          "url": "https://www.wildberries.ru/catalog/0/search.aspx?search=L298N%20%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%20%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8F"
+        }
+      ]
+    }
+  ],
+  "presets": {
+    "cheapest": {
+      "board": "esp32_wroom",
+      "peripheral": "l298n",
+      "note": "ESP32 DevKit / WROOM + дешёвый L298N (для теста)"
+    },
+    "efficient": {
+      "board": "esp32_h2",
+      "peripheral": "drv8871",
+      "note": "ESP32-H2 (без Wi-Fi) + экономичный MOSFET-драйвер DRV8871"
+    },
+    "tested": {
+      "board": "esp32_c3",
+      "peripheral": "bts7960",
+      "note": "Сборка автора с GitHub: ESP32-C3 Super Mini + HW-039 (BTS7960)"
+    }
+  }
+}
