@@ -159,7 +159,7 @@
 
 ## Типы устройств и настройки
 
-### Устройства [ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA) / LTA (через донгл)
+### Устройства [ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA) / [LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA) (через донгл)
 
 <img width="649" height="302" alt="image" src="https://github.com/user-attachments/assets/b78ec5fc-1d4c-4af2-8a3c-9e69fccd30d2" />
 
