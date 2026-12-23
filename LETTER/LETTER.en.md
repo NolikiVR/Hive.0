@@ -53,7 +53,7 @@ Before getting into the list of grievances, here's the full path a single ordina
 
 ## 3. Three Connection Methods, Their Limits, and How I Worked Around Them
 
-Below is the full breakdown of what I ran into during development and live runs, step by step from the first launch to where things stand now.
+Below is the full breakdown of what I ran into during development and live runs, step by step from the first launch to where things stand now. The items are not in chronological order; instead, they are grouped by method.
 
 ### 3.0. Intiface / Buttplug WebSocket API (and CLI `intiface-engine`)
 
