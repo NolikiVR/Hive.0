@@ -59,7 +59,7 @@ Key features
 
 ### Supported BLE boards
 
-The current version of `main.cpp` is written for **Seeed Studio XIAO nRF52840**. A firmware builder for various boards will be added later.
+The current version of `main.cpp` is written for **Seeed Studio XIAO nRF52840**. Use the [configurator](https://hive.noliki-lab.ru) to select firmware and components
 Below are **all main ESP32 families with BLE support**:
 
 | Chip family | BLE RX current (Active, per datasheet) | Price (USD) | Notes | Recommended |
