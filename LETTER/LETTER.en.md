@@ -8,9 +8,11 @@
 
 ---
 
-> **Disclaimer for fans of corporate stuffiness**  
+**Disclaimer for fans of corporate stuffiness**  
 > This letter is written in a free-form style — part engineering confession, part mock-formal complaint. The goal isn't to insult anyone; it's to document the real, hands-on experience of someone who bought a **Solace Pro**, hooked up actual games/apps through the **Intiface / Buttplug WebSocket API**, ran into limited device support, cracked open the **Lovense Standard API** docs, and then spent weeks methodically fixing and adapting what looks on paper like "just turn it on and it works." Verdict: *it doesn't just work.*
 
+**Bait for those who prefer watching over reading**
+> A clear demonstration and comparison were conducted using a specialized test pattern and captured on video. [Link with timestamp](https://www.youtube.com/watch?v=jKqfowoxnH0&t=82s)
 ---
 
 ## 1. Introduction: Expectations vs. Reality
