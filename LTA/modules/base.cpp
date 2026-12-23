@@ -68,9 +68,11 @@ volatile unsigned long lastPacketTime = 0;
 volatile bool ledFlashActive = false;
 volatile unsigned long ledFlashStart = 0;
 volatile bool needStopAdv = false;
+volatile bool needStatusBeacon = false; // 1-сек. ответ DISCOVERY на PACKET_COMMAND(0)
 
 bool advActive = false;
 unsigned long lastBeacon = 0;
+unsigned long statusAdvUntil = 0;
 unsigned long lastRedBlink = 0;
 bool redBlinkState = false;
 
@@ -200,7 +202,11 @@ class MyAdvertisedDeviceCallbacks : public BLEAdvertisedDeviceCallbacks {
             if (currentState == SEARCHING) { currentState = CONNECTED; ledFlashActive = true; ledFlashStart = millis(); }
         } else if (rx.type == PACKET_COMMAND || rx.type == PACKET_MULTI) {
             if (rx.power > 0) { motorSet(rx.power); currentState = ACTION; }
-            else { motorSet(0); currentState = CONNECTED; }
+            else {
+                motorSet(0);
+                currentState = CONNECTED;
+                if (rx.type == PACKET_COMMAND) { needStopAdv = false; needStatusBeacon = true; }
+            }
         }
     }
 };
@@ -238,7 +244,9 @@ void setup() {
 
 void loop() {
     unsigned long now = millis();
-    if (needStopAdv) { needStopAdv = false; if (advActive) { pBLEAdvertising->stop(); advActive = false; } }
+    if (needStopAdv) { needStopAdv = false; statusAdvUntil = 0; if (advActive) { pBLEAdvertising->stop(); advActive = false; } }
+    if (needStatusBeacon) { needStatusBeacon = false; startDiscoveryAdvertising(); statusAdvUntil = now + BEACON_INTERVAL_MS; }
+    if (statusAdvUntil > 0 && (long)(now - statusAdvUntil) >= 0) { statusAdvUntil = 0; if (advActive && currentState != SEARCHING) { pBLEAdvertising->stop(); advActive = false; } }
     if (currentState == SEARCHING && (now - lastBeacon >= BEACON_INTERVAL_MS)) { lastBeacon = now; startDiscoveryAdvertising(); }
     unsigned long lastPkt = lastPacketTime;
     if (lastPkt > 0 && (now - lastPkt > COMMAND_TIMEOUT_MS)) {
