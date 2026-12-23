@@ -8,7 +8,7 @@
  *  Протокол:       BLE Advertising / Manufacturer Specific Data (0xFF 0xFF),
  *                  без стандартного сопряжения Bluetooth (pairing-free)
  *  Назначение:     приём команд мощности от сервера УЛЕЙ.0 через USB-донгл,
- *                  управление линейным приводом череш ШИМ
+ *                  управление линейным приводом через ШИМ
  * ============================================================================
  */
 
@@ -41,7 +41,7 @@
 #define COMMAND_TIMEOUT_MS 500
 
 // ============================================================================
-//  3. ОПИСАНИЕ BLE-ПРОТОКОЛА (строго 20 байт полезной нагрузки)
+//  2. ОПИСАНИЕ BLE-ПРОТОКОЛА (строго 20 байт полезной нагрузки)
 // ============================================================================
 #define COMPANY_ID_LSB  0xFF
 #define COMPANY_ID_MSB  0xFF
@@ -75,7 +75,7 @@ typedef struct __attribute__((packed)) multi_message {
 static_assert(sizeof(multi_message) == 20, "multi_message must be 20 bytes");
 
 // ============================================================================
-//  4. ГЛОБАЛЬНОЕ СОСТОЯНИЕ УСТРОЙСТВА
+//  3. ГЛОБАЛЬНОЕ СОСТОЯНИЕ УСТРОЙСТВА
 // ============================================================================
 enum State { SEARCHING, CONNECTED, ACTION };
 volatile State currentState = SEARCHING;
@@ -87,9 +87,11 @@ volatile unsigned long lastPacketTime = 0;
 volatile bool ledFlashActive = false;
 volatile unsigned long ledFlashStart = 0;
 volatile bool needStopAdv = false;      // Остановку рекламы делаем из loop(), а не внутри BLE callback
+volatile bool needStatusBeacon = false; // Флаг отправки 1-сек. ответа DISCOVERY после PACKET_COMMAND(0)
 
 bool advActive = false;                 // Текущее состояние BLE-рекламы
 unsigned long lastBeacon = 0;
+unsigned long statusAdvUntil = 0;       // Время окончания короткого ответа статуса (0 = не активен)
 unsigned long lastRedBlink = 0;
 bool redBlinkState = false;
 
@@ -301,6 +303,11 @@ class MyAdvertisedDeviceCallbacks : public BLEAdvertisedDeviceCallbacks {
             } else {
                 motorSet(0);
                 currentState = CONNECTED;
+                // Ответ на heartbeat / остановку по прямой команде (как в ITA)
+                if (rx.type == PACKET_COMMAND) {
+                    needStopAdv = false;
+                    needStatusBeacon = true;
+                }
             }
         }
     }
@@ -381,7 +388,24 @@ void loop() {
     // Остановка маяка после получения пакета от сервера
     if (needStopAdv) {
         needStopAdv = false;
+        statusAdvUntil = 0;
         if (advActive) {
+            pBLEAdvertising->stop();
+            advActive = false;
+        }
+    }
+
+    // Короткий 1-секундный ответ DISCOVERY (на heartbeat или PACKET_COMMAND с power=0)
+    if (needStatusBeacon) {
+        needStatusBeacon = false;
+        startDiscoveryAdvertising();
+        statusAdvUntil = now + BEACON_INTERVAL_MS;
+    }
+
+    // Автоматическая остановка 1-секундного ответа статуса
+    if (statusAdvUntil > 0 && (long)(now - statusAdvUntil) >= 0) {
+        statusAdvUntil = 0;
+        if (advActive && currentState != SEARCHING) {
             pBLEAdvertising->stop();
             advActive = false;
         }
