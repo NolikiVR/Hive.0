@@ -112,7 +112,7 @@ If neither is nearby, the program works without BLE devices, or connects to an I
 5. If you need BLE devices - make sure the Buttplug engine is downloaded, enabled in settings and the "Intiface" indicator is lit, then add a device via "+ BLE"
 6. If you need to work with games via Buttplug - enable the API in the program settings (see [API section](#own-buttplug-server-api-for-games))
 
-## Interface
+## Interface (Applicable to version 3.8b; subject to change in the future)
 
 <img width="1180" height="688" alt="interface" src="https://github.com/user-attachments/assets/3558c510-24b8-42ba-8a99-b41226e303f0" />
 
