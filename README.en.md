@@ -2,7 +2,7 @@
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/README.md)
 
-**Haptic Integration Versatile Engine by Noliki** - a server program that turns data from games into tactile sensations on a wide variety of devices: DIY haptic "bees" (technical name **ITA**), linear actuators "dog-bee" (technical name **LTA**), BLE devices via the buttplug protocol and Solace Pro via Lovense Remote (callsign "HORNet")
+**Haptic Integration Versatile Engine** - a server program that turns data from games into tactile sensations on a wide variety of devices: DIY haptic "bees" (technical name **ITA**), linear actuators "dog-bee" (technical name **LTA**), BLE devices via the buttplug protocol and Solace Pro via Lovense Remote (callsign "HORNet")
 
 Author: ОЭЛ "Нолики ВР" · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr) · [Site](https://noliki-lab.ru)
 
