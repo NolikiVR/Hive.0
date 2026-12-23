@@ -63,7 +63,8 @@ Key highlights:
 
 The current `main.cpp` firmware is written for the **ESP32-C3 Super Mini** (`BLEDevice` / `LEDC` libraries, with automatic detection for Arduino-ESP32 `2.x` and `3.x`). Since a linear actuator **requires at least 2 independent hardware PWM channels (`RPWM` / `LPWM`) and 2 GPIO pins for `R_EN` / `L_EN`**, here is a comparison of current board families:
 
-For large actuators, neither board size nor ultra-low power consumption is as critical as in ITA projects, so board choice comes down mostly to budget.
+For large actuators, neither board size nor ultra-low power consumption is as critical as in ITA projects, so board choice comes down mostly to budget. 
+Use the [configurator](https://hive.noliki-lab.ru) to select firmware and components
 
 | Chip Family / Board | Hardware PWM (LEDC / PWM) | Price (USD) | Suitability for `LTA` |
 | --- | --- | --- | --- |
