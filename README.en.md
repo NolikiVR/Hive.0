@@ -1,8 +1,8 @@
-# HIVE.0
+<img width="1240" height="328" alt="image" src="https://github.com/user-attachments/assets/cd731a42-50d7-462b-82a4-db5cccdc47c3" />
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/README.md)
 
-**Haptic Integration Versatile Engine** - a server program that turns data from games into tactile sensations on a wide variety of devices: DIY haptic "bees" (technical name **ITA**), linear actuators "dog-bee" (technical name **LTA**), BLE devices via the buttplug protocol and Solace Pro via Lovense Remote (callsign "HORNet")
+HIVE.0 **Haptic Integration Versatile Engine** - a server program that turns data from games into tactile sensations on a wide variety of devices: DIY haptic "bees" (technical name **ITA**), linear actuators "dog-bee" (technical name **LTA**), BLE devices via the buttplug protocol and Solace Pro via Lovense Remote (callsign "HORNet")
 
 Author: ОЭЛ "Нолики ВР" · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr) · [Site](https://noliki-lab.ru)
 
@@ -28,6 +28,12 @@ Author: ОЭЛ "Нолики ВР" · [GitHub](https://github.com/NolikiVR/Hive.
 ---
 
 ## What this is and why
+
+Imagine a scenario: you’re playing a game—let’s say, *Forza*. You’ve got a steering wheel and pedals, you’re sitting in a chair, and you’re already feeling a bit more immersed simply because you’ve ditched the keyboard. Well, out there on the internet, [there’s a mod for *Forza*](https://awesome.buttplug.io/projects/forza-buttplug-controller) that was originally designed to provide haptic feedback to your, uh, "private areas." You might ask, "What kind of nonsense is this? Why would I ever need that?" And here’s my answer:
+> You can build yourself a full-blown 3D motion simulator without having to worry about the backend—you just focus on the assembly!
+Just grab a couple of servo motors, attach them to your chair, and suddenly, when you’re driving over gravel in *Forza*, you can actually feel it with your own body. Isn’t that cool? Especially considering that the servos and a control board will only cost you a tiny amount of money!
+
+The project is also highly scalable; you could use these little motors to create anything from a full haptic vest to vibrating "ears," or even a rig that runs indefinitely on a 10,000+ mAh power bank. Basically, the only limit is your own imagination.
 
 Each device type has its own control method:
 
