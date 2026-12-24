@@ -1,240 +1,231 @@
-# An open letter to developers of intimate toys (Lovense as an example), haptic devices, and interactive games: how I tried to reconcile linear actuators with reality
+# An open letter to developers of intimate toys (using Lovense as an example), haptic devices, and interactive games: how I tried to make a linear actuator get along with reality
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.md)
-
- - **From:** the developer of the "HIVE.0" (`УЛЕЙ.0`) project, UX researcher, and engineer at heart
- - **To:** The engineering and product management teams at **Lovense** (as well as other companies that create smart sex toys, sex machines, and their proprietary control apps), developers of interactive games, and modders who build integrations via Buttplug/Intiface
- - **Subject:** anatomy of the Lovense Standard API's architectural limits, a chronicle of fighting for every millimeter of travel, friction points in game patterns, and an offer to collaborate
+ 
+ - **From:** the developer of the "УЛЕЙ.0" (`HIVE.0`) project, UX researcher, and engineer at heart
+ - **To:** the engineering team and product management of **Lovense** (and other companies making smart strokers, sex machines, and their own control apps), interactive game dev studios, and Buttplug/Intiface integration modders
+ - **Subject:** the anatomy of Lovense Standard API architectural limitations, a chronicle of fighting for every millimeter of travel, complaints about the quality of game patterns, and a collaboration proposal
 
 ---
 
-**Disclaimer for fans of corporate stuffiness**  
-> This letter is written in a free-form style — part engineering confession, part mock-formal complaint. The goal isn't to insult anyone; it's to document the real, hands-on experience of someone who bought a **Solace Pro**, hooked up actual games/apps through the **Intiface / Buttplug WebSocket API**, ran into limited device support, cracked open the **Lovense Standard API** docs, and then spent weeks methodically fixing and adapting what looks on paper like "just turn it on and it works." Verdict: *it doesn't just work.*
+**Disclaimer for fans of corporate stuffiness**
+> This letter is written in a freeform style in the genre of an engineering confession and a pseudo-formal complaint. There is no goal to offend anyone here, the goal is to document the real battle experience of a person who bought a **Solace Pro**, connected real games/apps via the **Intiface / Buttplug WebSocket API**, ran into poor device support, then opened the **Lovense Standard API** documentation and spent several weeks methodically fixing and adapting what on paper looks like "just turn it on and everything works". Bottom line: *not simple*
 
 **Bait for those who prefer watching over reading**
-> A clear demonstration and comparison were conducted using a specialized test pattern and captured on video. [Link with timestamp](https://www.youtube.com/watch?v=jKqfowoxnH0&t=82s)
+> A clear example and comparison was conducted on a special pattern and recorded on video. [Link with timestamp](https://www.youtube.com/watch?v=jKqfowoxnH0&t=82s)
+
 ---
 
-## 1. Introduction: Expectations vs. Reality
+## 1. Introduction: expectations vs reality
 
-When you buy a modern linear stroker with advertised third-party app support and an open local API, the picture in your head is noble and clean. The game sends a motion vector: "move from point `A` to point `B` in `N` milliseconds." The app translates that vector into the device API. The device smoothly, accurately, and on-beat replays the intended scene.
+When you buy a modern linear stroker with claimed support for third-party apps and an open local API, the picture in your head is extremely noble. The game sends a movement vector: "go from point `A` to point `B` in `N` milliseconds". The app translates this vector to the device API. The device smoothly, accurately, and on beat repeats the intended scene
 
-In practice, I got a side quest roughly equivalent to "performing a heart transplant through the mouth" — there turned out to be quite a few caveats.
+In practice, I got a quest on the level of "a heart transplant through the mouth", there turned out to be plenty of nuances
 
-`SolaceWorker` in my project started life as the simplest possible streaming adapter over the **Intiface / Buttplug WebSocket API**, then, after hitting various limits, moved to `Lovense Remote` (`https://192-168-XX-XX.lovense.club:30010`), and eventually even direct BLE. In the end, it became a device with **three distinct working connection methods** (~90% each — no sugarcoating, each solid in its own way):
+`SolaceWorker` in my project was planned as the simplest streaming adapter via the **Intiface / Buttplug WebSocket API**, and later, after running into various limitations, to `Lovense Remote` (`https://192-168-XX-XX.lovense.club:30010`) and even to BLE. In the end, it became a device with **three different working connection options** (at ~90% each, no exaggeration, but each is stable in its own way):
 
-1. **HTTP via Lovense Remote** (`SolaceWorker`) — upside: doesn't require Bluetooth on the PC. Downside: drags along a three-tier command router plus compensation for network lag and API limits.
-2. **Direct Bluetooth (BLE, `LVS-B12`)** (`SolaceBleWorker`) — custom 10 Hz interpolation with a one-tick lookahead, bypassing the phone and the HTTPS hop entirely, while keeping the same motion-smoothing improvements.
-3. **Embedded `intiface-engine` (Buttplug WebSocket)** — drives both **Solace Pro** and **every other vibrating/rotating device**. I deliberately kept standard vibration strictly on the Intiface side: manually parsing and maintaining the entire massive library of third-party BLE protocols makes zero sense. Thanks to them for the work they put in.
+1. **HTTP via Lovense Remote** (`SolaceWorker`) - pros: does not require Bluetooth on the PC, but drags along a three-tier command router and compensation for network lags and API limitations
+2. **Direct Bluetooth (BLE, `LVS-B12`)** (`SolaceBleWorker`) - custom 10-hertz interpolation with a one-tick lookahead, bypassing the smartphone and HTTPS layer, which similarly performs improvements on movement patterns
+3. **Built-in `intiface-engine` (Buttplug WebSocket)** - both **Solace Pro** and **all other vibrating/rotating devices** work through it. I intentionally left regular vibration exclusively on the Intiface side: manually parsing and maintaining the entire huge library of third-party BLE protocols makes no sense. Thank you for their work
 
-Meanwhile, the HTTP adapter for Solace Pro alone grew into a full-blown, multi-thousand-line trajectory planner with:
+And the HTTP adapter for Solace Pro itself managed to turn into a full-fledged trajectory planner thousands of lines long:
 
 - a three-tier command router (`Function Stroke` / `PatternV2 InitPlay` / direct `Position`)
 - network clock compensation via `PatternV2 SyncTime`
-- background `GetToys` suppression during active playback so battery polling doesn't inject latency spikes
-- a modified S-curve (minimum-jerk model by **Flash & Hogan, 1985**)
-- an interactive graphical editor for the damping curve on long moves
-- dynamic `Thrusting` calculation from game speed
-- coalescing for rapid back-to-back packets
-- a cadence detector (entering continuous `Function Stroke` on fast streaks)
-- stochastic edge jitter so repeated moves feel "alive" (automatically disabled on short spans `<= 50`)
+- suppression of background `GetToys` during active gameplay so battery polling does not inject latency spikes
+- a modified S-curve (minimum jerk per **Flash & Hogan, 1985**)
+- an interactive graphical editor for the decay curve on long commands
+- dynamic `Thrusting` calculation based on game speed
+- fast packet coalescing
+- a command frequency detector (entering continuous `Function Stroke` on a series of fast strokes)
+- stochastic edge delta for a "living" feel of variation between identical commands (and disabling delta on short intervals `<= 50`)
 
-**A good chunk of this code shouldn't have to exist at all.** It emerged as a series of compromises between API limits, motor physics, and rough edges in how games send commands. None of these methods are final — they'll keep evolving as needed or whenever protocols change.
+**A good chunk of this code should never have existed at all.** It appeared as a series of compromises between API limitations, motor physics, and rough edges in how games send commands. These methods are not final - they will be refined as needed or as protocols change
 
-<img width="1179" height="688" alt="HIVE.0 interface" src="https://github.com/user-attachments/assets/b2a82fe4-5445-40d5-95a5-40fe099542d4" />
-
----
-
-## 2. Adaptation Flow
-
-Before getting into the list of grievances, here's the full path a single ordinary `LinearCmd` takes from the game to the Solace Pro motor in the current version of `SolaceWorker`:
-
-<img width="1724" height="2090" alt="diagram" src="https://github.com/user-attachments/assets/807b9e1c-812f-4f53-a25d-32ea7eaf2b39" />
+<img width="1177" height="688" alt="интерфейс УЛЕЙ.0" src="https://github.com/user-attachments/assets/b7c3b23d-1f57-43c7-9d24-a751f0d09299" />
 
 ---
 
-## 3. Three Connection Methods, Their Limits, and How I Worked Around Them
+## 3. Three connection options, limitations, and how I worked around them
 
-Below is the full breakdown of what I ran into during development and live runs, step by step from the first launch to where things stand now. The items are not in chronological order; instead, they are grouped by method.
+Below is a full breakdown of what I found during development and live runs, step by step from the first launch to the current state. The items are not in chronological order, but grouped by method
 
-### 3.0. Intiface / Buttplug WebSocket API (and CLI `intiface-engine`)
+### 3.0. Intiface / Buttplug WebSocket API (and console `intiface-engine`)
 
-At first this path looked like a dead end, mostly because I was testing the wrong modes and leaning on my motherboard's built-in BLE. Later it turned out everything actually works with the bundled CLI `intiface-engine` — I just had to fix a couple of things on my own side:
+At the start, this idea seemed like a dead end to me, largely because I initially tried the wrong modes and ran into the BLE built into my motherboard. Later it turned out that with the built-in console `intiface-engine` everything works, the games just did not like the device format I was giving them
 
-- **Lumping vibration and position together was a mistake.** The shared Intiface branch treated `Position: 0` as a "stop" command (`device.stop()`) instead of a downstroke to the bottom end, and `Duration` from `LinearCmd` got dropped completely in favor of a hardcoded `200 ms`. As a result, the stroker simply froze after its first upstroke in this mode.
-- **Send cadence.** Devices like the Solace Pro advertise `DeviceMessageTimingGap: 100`, yet my client was sending faster than that and repeating identical targets every `0.5 s` as if it were a vibrator.
+The result was that strokers were treated as vibrators, and commands were processed incorrectly. 0 - was supposed to be a command to go to point zero, and I was passing it as stopping movement
 
-Once I passed through the real `duration_ms`, split stroker and vibrator logic, and respected the `100 ms` gap, this mode came alive. Meanwhile, **all vibrating and rotating devices still connect exclusively through Intiface** — giving the project support for a huge hardware catalog without having to rewrite and parse every protocol by hand.
+After fixing the parameters and forwarding the real `duration_ms`, separating stroker and vibrator logic, and adding a `100 ms` pause, this method came alive in a whole new way. It started working, but still not the way I wanted and expected, there were smooth constant movements that the game did not intend, so I started looking for other methods. At the same time, **all vibrating and rotating devices still connect only through Intiface** - this way the project gets support for a huge hardware base without having to manually rewrite and parse the entire protocol library
 
 ---
 
-### 3.1. HTTP Mode: Direct `Position`
+### 3.1. HTTP mode: direct `Position`
 
 **What I ran into:**  
-At the start, the task sounded trivial: receive a value, send `{"command": "Position", "value": "..."}`. Does it work? Sure. Can you drive a real game stream with it? Nope. `Position` has no concept of `Duration` and just bolts straight to the target from wherever it is. Sometimes that's genuinely unsettling — it slams into the limits, and the feel is pretty jarring. On medium and slow strokes you get stair-stepping or jerks, and frequent sends turn motion into a monotonous full-blast run (even sending `0–50` at `350 ms`, it still flies at full power — likely a firmware quirk or some protection). Trying to manually loop through an array of intermediate `Position` values hit network latency and motor spin-up delays on every step.
+At the start the task was trivial: I get a value and send `{"command": "Position", "value": "..."}`. Does it work? Well yes. Can you control a full game stream like that? Nope. `Position` knows nothing about transition duration (`Duration`) and just bolts toward the target from the current position. Sometimes this is pretty creepy, since it bangs against the walls, and the sensations are rather peculiar. On medium and slow strokes this produces either stepping or jerks, and frequent sending turns the movement into a monotonous maximum (even if a `0-50` command is sent at `350 ms`, it still flies at full power - probably a firmware quirk or protection). Trying to work around it with a `Position` loop over an array of points ran into network delays and motor spin-up
 
-**How I worked around it:**  
-I kept direct `Position` strictly as a specialized tool:
-- for isolated fast impulses when there isn't a pair of points yet for `Stroke`
-- for games that fire up-and-down **at the exact same time** in one tick (the **"Use Position for fast games"** option with a tight `<= 25 ms` window so normal separate commands aren't affected)
-- inside an active `PatternV2` rhythm, I avoid interrupting it with raw `Position` on short inserts (`>= 180 ms`) so `offsetTime` sync doesn't fall apart
+**How I fought it:**  
+I left direct `Position` only as a specialized tool:
+- for single quick impulses when a pair of points has not yet been gathered for `Stroke`
+- for games that send up and down **at once** in a single tick (the **"Use Position for fast games"** option with a strict `<= 25 ms` window so as not to break normal separate commands)
+- inside an already running `PatternV2` rhythm I try not to interrupt it with raw `Position` on short inserts (`>= 180 ms`), so as not to break `offsetTime` synchronization
 
 ---
 
 ### 3.2. `PatternV2 InitPlay`
 
-**What I ran into:**  
-To describe an actual trajectory over time, I had to switch to `PatternV2 InitPlay`. That immediately surfaced three constraints:
-1. **Minimum grid step — `100 ms`.** Anything finer turns into motor stutter because of startup inertia. That forces coarse rounding on short strokes: `Duration: 350 ms` rounds to `400 ms` + final hold point = `500 ms`.
-2. **`stopPrevious` queue policy.** Setting `stopPrevious: 0` lets commands pile up until the actuator drifts wildly out of sync. Setting `stopPrevious: 1` (generally the right call) means that during rapid input (`350 ms`), each new command **cuts off the previous one mid-flight** before it reaches its target, causing a sharp jerk.
-3. **Last-point bug.** When chaining steps into one `PatternV2`, the final point didn't always finish — stopping one step early, after which the carriage tried to teleport in `0 ms` to the start of the next pattern.
+**What I ran into:**
+To independently create a real trajectory over time, I had to switch to `PatternV2 InitPlay`. But two limitations immediately appeared here:
+1. **Minimum grid step - `100 ms`.** Anything smaller turns into actuator twitching due to startup inertia. This imposed hard rounding on any short strokes: `Duration: 350 ms` gets rounded up to `400 ms` + final hold point = `500 ms`
+2. **`stopPrevious` queue policy.** If you set `stopPrevious: 0`, commands start piling up and the actuator smoothly falls out of date. If you set `stopPrevious: 1` (which is generally correct), then on frequent delivery (`350 ms`) the new command **cuts off the previous one halfway**, before it has even reached the target, causing a sharp jerk
+3. **Last point bug** When stitching steps into a single `PatternV2`, it did not finish executing, stopping on the second-to-last step, after which the actuator tried to teleport in 0 ms to the starting point of the next pattern
 
-**How I worked around it:**
-- Locked `step >= 100 ms` and `stopPrevious: 1`
-- Added a trailing hold point inside the pattern builder and ported the **one-tick lookahead** from the BLE driver so `ts: 0` isn't wasted sitting still
-- Capped the pending buffer to the **last 2 legs** so a network hiccup never replays a backlog of stale commands retroactively
-
----
-
-### 3.3. The Network, Using a Phone as Middleware, and Jittery RTT
-
-**What I ran into:**  
-The whole stack doesn't talk directly over USB/BLE — it goes through **Lovense Remote** on a phone over local HTTPS (the Windows app runs horribly on my PC — every button click causes a 2-second stutter — and my motherboard's Bluetooth radio is weak). In real logs, average round-trip time jumped between `60 ms` and `160 ms`, while congestion triggered spikes of **`240 ms`**, **`420 ms`**, **`1440 ms`**, and even **`1780 ms`**. On top of that, background `GetToys` battery polling was firing right in the middle of active tracks.
-
-When a single synchronous HTTP request hangs for a second and a half, any rhythm turns into a pumpkin. At first I tried to compensate with manual and automatic lead times subtracted straight from the trajectory.
-
-**How I worked around it:**
-- Switched to built-in **`PatternV2 SyncTime`** (measures clock drift every 10 seconds and sends it as `offsetTime` — stably `61–63 ms` in my tests)
-- Disabled `GetToys` polling during active playback (resumes after 3 seconds of idle time)
-- Stripped manual lead-time and send-interval knobs from the UI and moved entirely to automatic calculation
-- That smoothed out baseline sync, though smartphone HTTP-stack spikes of `1.4–1.7 s` can't be cured from the PC side
+**How I fought it:**
+- Locked in `step >= 100 ms` and `stopPrevious: 1`
+- Refined the logic inside the pattern builder, added a hold point at the end, and ported the **one-tick lookahead** from the BLE driver so as not to waste `ts: 0` standing still
+- Limited the wait buffer to the **last 2**, so that after a network hiccup the actuator does not play back a batch of stale commands retroactively
 
 ---
 
-### 3.4. Physical Speed Floor, S-Curve, and Jitter
+### 3.3. Network, phone as a relay, and fluctuating RTT
 
 **What I ran into:**  
-In practice, the Solace Pro showed a hard lower speed floor under `PatternV2`: roughly **`10%` per `100 ms`** (a full `0–100` pass takes around `1000 ms`). Feed it a slower straight line and the motor starts stepping and stalling.
+The whole setup does not work directly over USB/BLE, but through **Lovense Remote** on a smartphone over local HTTPS (the Windows app works terribly on my PC, every button causes a 2-second stutter, plus the Bluetooth on my motherboard is weak). In real logs, average response jumped from `60 ms` to `160 ms`, and during congestion spikes of **`240 ms`**, **`420 ms`**, **`1440 ms`**, and even **`1780 ms`** came in. Plus, as it turned out later, background `GetToys` polling, which I had added to get the battery level, was contributing its own share, polling right in the middle of active commands
 
-On top of that, a purely linear trajectory feels robotic and unnatural, especially at reversals. I'm not into sex-with-a-CNC-mill vibes, so I set out to "humanize" the motion.
+When a single synchronous HTTP request hangs for a second and a half, any rhythm turns into a pumpkin. At first I tried to compensate for this with manual and automatic lookahead, subtracting time directly from the trajectory
 
-**How I worked around it:**
-- Added **nonlinear acceleration** based on the minimum-jerk model (**Flash & Hogan, 1985**, which I stumbled across during research): a `50%` linear + `50%` cosine S-curve hybrid that eliminates dead 0–1% crawl at the edges while keeping gentle takeoff and smooth braking
-- Added **edge jitter** (a small random inset inside the configured lower and upper bounds) so long repeats don't feel like a factory press
+**How I fought it:**
+- Switched to the built-in **`PatternV2 SyncTime`** (every 10 seconds the clock offset is measured and passed as `offsetTime`, in my tests consistently `61-63 ms`)
+- Disabled `GetToys` polling during active gameplay (returns after 3 seconds of idle time)
+- Removed unnecessary lookahead fields and send intervals from settings, switching completely to automatic calculation
+- This evened out baseline synchronization, but `1.4-1.7 s` spikes in the smartphone's HTTP stack cannot be cured on the PC side
 
 ---
 
-### 3.5. Long Moves (`2.6–5.3 s`) and the Birth of the Graphical Curve Editor
+### 3.4. Physical speed floor, S-curve, and delta
 
 **What I ran into:**  
-What are you supposed to do when a game sends a single `0–1` vector with `Duration: 2600` or `Duration: 5300`?  
-Stretch it straight out and you hit the speed floor and get stepped motor chatter. Bounce full-amplitude back and forth and it no longer matches the feel of a single sweep.
+In practice, the Solace Pro showed a hard lower speed limit in `PatternV2`: about **`10%` per `100 ms`** (meaning a full `0-100` pass fit into `1000 ms`). If you pass a slower straight line, the actuator starts moving in jerks and stalling
 
-**How I worked around it:**
-- Came up with a **damping pattern**: instead of endless ping-ponging, the actuator sweeps to the target and gradually damps down (e.g., `0, 100, 40, 100, 80, 100, 90, 100`) within the allotted time
-- Realized editing that as raw text was awful, so I built an **interactive graph editor** with presets ("Direct" `0–100` for people who don't want bounces, and "Damping")
-- After catching unwanted bounces on medium strokes (`1.1–1.5 s`), I tightened the guard: the damping pattern only kicks in when total duration is `>= 2000 ms` and each segment gets at least `450 ms`
+On top of that, a purely linear trajectory feels clunky and unnatural, especially on reversals at the endpoints. I am not a robosexual, so I decided to "humanize" the movement
+
+**How I fought it:**
+- Introduced **nonlinear acceleration** based on the minimum-jerk model (**Flash & Hogan, 1985**, which I found during research): a hybrid of `50%` linear + `50%` cosine S-curve to remove dead spots at 0-1% on the edges, while keeping a soft start and smooth deceleration. Thank goodness neural networks exist and made it possible to implement this
+- Added **delta** (a small random restriction of the edges within the lower and upper bounds) so that long repetitions do not feel like a factory machine
 
 ---
 
-### 3.6. `Function Stroke`: Escape from Request Flooding, Enter a New Swamp
+### 3.5. Long strokes (`2.6-5.3 s`) and the birth of the graphical curve editor
 
 **What I ran into:**  
-When games start hammering short commands, `PatternV2` chokes. The only official way to relieve the API and get smooth continuous motion is the v1 `Function` command with `Stroke:min-max,Thrusting:N`.
+What to do when a game sends a single `0-1` vector with `Duration: 2600` or `Duration: 5300`?  
+If you just stretch the movement out, you hit the speed floor and get stepped motor motion. If you run it back and forth across the full amplitude, that does not match the expectation of a single pass
 
-And that came with its own grab bag of surprises:
-1. **`Stroke` requires `Thrusting`**, and the usable range isn't `0–20` — it's really **`2...20`** (`1` barely moves or stutters).
-2. **Minimum travel window is `20`.** Any `Stroke` where `max - min < 20` is silently ignored by the API.
-3. **`Thrusting:20` is not the actuator's true top speed.** By my measurements, over 1 second `Thrusting:20` cycles roughly **20% slower** than a direct position slam.
-4. **You can't go below 1 second.** `timeSec: 1` introduces noticeable pauses at every seam.
-5. **Freezes on medium-fast streaks.** In my tests, `Function Stroke:50-100,Thrusting:10` on a `350 ms` streak locked up Lovense Remote for about 5 seconds, twice in a row.
-6. **False `Function Stop`** when the idle timeout was too short cut off motion right inside brief pauses between bursts.
+**How I fought it:**
+- Came up with a **decay pattern**: instead of a boring one-way trip, the actuator moves to the target and gradually decays (for example `0, 100, 40, 100, 80, 100, 90, 100`), fitting into the allotted timer
+- Realized that configuring this pattern as text is impossible, and moved it into an **interactive graph** with presets ("Straight" `0-100` for those who do not want bounces, and "Decay")
+- After several bugs with fast bounces on medium strokes (`1.1-1.5 s`), tightened the activation threshold: the decay pattern only triggers when total duration is `>= 2000 ms` and each segment gets at least `450 ms`
+---
 
-**How I worked around it:**
-- Switched to **`timeSec: 0`** (continuous) + an explicit **`Function Stop`** on exit with a `0.70 s` timeout
-- Added dynamic **`Thrusting` (`2...20`)** calculation via smoothed (`EMA`) game speed over paired commands
-- Tightened the entry threshold: only enter `Stroke` on genuinely fast streaks (5 consecutive moves `<= 300 ms`), letting `350 ms` and slower run cleanly without hangs via `Position` or `PatternV2`
+### 3.6. `Function Stroke`: salvation from DDoS and a new swamp
+
+**What I ran into:**  
+When games start dumping short commands, `PatternV2` chokes. The only official way to take load off the API and get smooth movements is the v1 `Function` command with the string `Stroke:min-max,Thrusting:N`.
+
+And here a whole bouquet of surprises popped up:
+1. **`Stroke` requires `Thrusting`**, and the working range is not `0` to `20`, but actually **`2...20`** (`1` barely moves or twitches)
+2. **Minimum movement window - `20`.** Any `Stroke` with a difference `max - min < 20` is silently ignored by the API
+3. **`Thrusting:20` is not the absolute maximum linear stroke speed.** By my measurements over 1 second, `Thrusting:20` makes a cycle roughly **20% slower** than a direct positional move
+4. **You cannot set less than 1 second!**, `timeSec: 1` causes pauses at the seams
+5. **Freezes on medium series.** In my tests, `Function Stroke:50-100,Thrusting:10` on a `350 ms` series twice in a row put Lovense Remote into a stupor for about 5 seconds
+6. **False `Function Stop` on a timeout that is too short** cut off movement right in the middle of small pauses between series
+
+**How I fought it:**
+- Switched to **`timeSec: 0`** (continuous operation) + explicit **`Function Stop`** on exit with a `0.70 s` timeout
+- Introduced dynamic **`Thrusting` (`2...20`)** calculation via smoothed game speed (`EMA`) across a pair of commands
+- Tweaked the entry threshold for `Stroke`: we only drop into it on a truly fast series (5 strokes in a row `<= 300 ms`), while `350 ms` and slower travel calmly and without freezes via `Position` or `PatternV2`
 
 ---
 
-### 3.7. Direct Bluetooth (`LVS-B12`, No Lovense Remote)
+### 3.7. Direct Bluetooth (`LVS-B12`, without Lovense Remote)
 
-Finally, digging through open community findings, I added a dedicated direct BLE driver (`SolaceBleWorker` using `bleak`) sending `FSetSite:<0-100>;`. That revealed some neat hardware physics:
+Eventually, digging through open community work, I added a separate direct BLE driver (`SolaceBleWorker` on `bleak`) with the `FSetSite:<0-100>;` command. And here some interesting physics came to light:
 
-- **Comfortable minimum step — `10 Hz` (`100 ms`).** Pushing it to `25 Hz` (`40 ms`) only starved the motor: on short ticks it barely had time to spin up.
-- **One-tick lookahead.** Without it, the first tick was wasted on a token `14 -> 15` nudge, eating into stroke amplitude. Sampling `+100 ms` ahead restored full edge-to-edge travel and gave visually the smoothest motion of all three modes.
-- **Every earlier lesson carried over** — nonlinear acceleration, the damping pattern, and edge jitter all apply here too for the best possible feel.
+- **Minimum comfortable step - `10 Hz` (`100 ms`)** Trying to push the frequency up to `25 Hz` (`40 ms`) only choked the motor: on short intervals it barely had time to spin up, whereas an honest 100 ms was basically satisfactory
+- **One-tick lookahead.** Without it, the first tick was wasted on a symbolic `14 -> 15` shift, eating into the amplitude. Shifting sampling `+100 ms` forward restored honest edge-to-edge travel and visually gave **the smoothest performance of all three modes**
+- **All lessons from previous protocols were taken into account**, meaning nonlinear acceleration, the decay pattern, and the limiter delta are applied for the best experience
 
-If you have a decent Bluetooth adapter on your PC, this is hands-down the cleanest and most responsive option specifically for the Solace Pro.
+If you have a decent Bluetooth adapter on your PC, this is the smoothest and most responsive option specifically for the Solace Pro
 
 ---
 
-## 4. Formal Complaint to Lovense
+## 4. Official complaint to Lovense
 
 Dear **Lovense** team,
 
-You built great hardware — the **Solace Pro** genuinely moves fast, accurately, and noticeably. But in a real-time context, your **API** feels like it was designed for two scenarios: "click a button on a demo page" and "play a pre-recorded pattern."
+You made great hardware - the **Solace Pro** genuinely knows how to move fast, accurately, and noticeably. But your **API** in a real-time context feels like it was adapted only for the app or undemanding streamers: there the pattern gets smoothed, there are strict limits, and responsibility for pattern smoothness is dumped onto the user
+Here is the concrete list of things that turn game integration into fighting windmills:
 
-Here's the concrete list of things turning game integration into fighting windmills:
-
-| Problem | How it works today | What's actually needed |
+| Problem | How it looks now | What is actually needed |
 |---|---|---|
-| **Transport & RTT** | HTTPS via a phone as middleware; latency spikes up to `1.4–1.7 s` | A local low-latency stream (UDP / WebSocket / documented direct USB or BLE profile) with no HTTP middleware (the Windows app and official dongle don't count — nothing says they're mandatory, and the app lags heavily) |
-| **`PatternV2` smoothing** | Hard minimum of `step_ms >= 100 ms` | Device-side automatic linear interpolation, since widely spaced patterns simply skip |
-| **Jerk-free transitions** | `stopPrevious: 1` hard-cuts the current stroke; `0` builds a queue | A seamless dynamic retargeting mode exposed as an explicit API parameter |
-| **`Stroke`** | Nonlinear, opaque `Thrusting` (`0...20`) with no real `mm/s` speed curve | A documented calibration curve `Thrusting -> mm/s` (or `% travel/s`), support for any range, smooth live bound updates without restarting the cycle, and stability at medium/fast tempos |
-| **Feedback** | The driver blindly guesses `ref_pos` with formulas | Live telemetry of actual carriage position during `PatternV2` and `Stroke`, or a dedicated position-query call |
+| **Transport and RTT** | HTTPS through a phone as a relay; response spikes up to `1.4-1.7 s` | A local low-latency stream (UDP / WebSocket / direct USB or BLE profile) without an intermediate HTTP stack (the Windows app and official dongle do not count, nowhere does it say it is mandatory, and the app lags badly anyway) |
+| **`PatternV2` smoothing** | Hard minimum `step_ms >= 100 ms` | Support for automatic linear distribution at the device level, since patterns with large duration gaps simply skip |
+| **Jerk-free switching** | `stopPrevious: 1` hard-cuts the current stroke. `0` piles up a queue | A mode allowing seamless dynamic overriding of the start via a separate API parameter |
+| **`Stroke`** | Nonlinear and unintuitive `Thrusting` (`0...20`), no real `mm/s` speed table | A transparent calibration curve `Thrusting -> mm/s` (or `% stroke/s`), support for any ranges, smooth boundary updates without restarting the cycle, and stable operation at medium/fast tempos |
+| **Feedback** | The driver blindly guesses `ref_pos` using formulas | Telemetry of the actual current carriage position while executing `PatternV2` and `Stroke`, or a separate procedure to get the current position |
 
-**Bottom line:** until the firmware can accept a **target position, duration, and smoothing curve** over a low-latency channel with smooth course changes, every third-party developer is going to keep reinventing S-curves, averaging windows, `SyncTime` workarounds, and magic constants.
-
----
-
-## 5. A Small Mea Culpa and Constructive Notes for Game Developers
-
-Dear interactive game developers,
-
-Part of the pain honestly belongs to the API, but users still run into rough edges coming from the game side. Even in modes adapted for strokers, my logs keep surfacing real inaccuracies that the driver has to clean up:
-
-1. **Physically brutal timings and mixed patterns.** Logs still turn up very sharp transitions (`Duration: 75–230 ms` for substantial travel) or alternating `470 ms` strokes with `232 ms` double-taps. On an OSR2+ with beefy servos that might fly, but on a consumer stepper-based stroker over Wi-Fi with `80–200 ms` RTT, it's a lottery.
-2. **Back-and-forth packets in a single tick.** Firing two opposite commands `0–25 ms` apart is more like tossing requests into a device queue than sending a trajectory. If you expect them to queue up, you at least have to assume some won't finish in time.
-3. **Monolithic 3–5 second vectors.** `Duration: 2670` or `5300` on a single `0–1` move dumps onto the driver/firmware the job of inventing what happens during those five seconds given the motor's minimum speed (and without device-side interpolation, it ends up inventing stutters).
-4. **No motion semantics.** The protocol only carries `(Position, Duration)` and doesn't tell you whether a move is a slow glide, a sharp hit, or a `120 BPM` rhythm streak — leaving the driver to **guess intent** from a counter of consecutive `~350 ms` commands.
-
-**What would help right away (even inside existing Buttplug):**
-- Respect a device's physical minimum `Duration` plus real-world Wi-Fi/BLE latency.
-- Avoid opposite endpoints in the same tick. For rhythm streaks, steady tempo and amplitude feel dramatically better — at minimum, expose it as a setting.
-- Add expressive motion patterns that match the visuals. Let's be honest: getting `0 -> 0.8 -> 0.5 -> 1` over a long stretch feels a lot better than a plain `0 -> 1`.
+**Conclusions:** until the firmware can accept a **target position, time, and smoothing curve** over a low-latency channel with smooth course changes, every third-party developer will keep reinventing handlers with S-curves, averaging windows, `SyncTime` hacks, and magic variables
 
 ---
 
-## 6. Summary & Pitch to Manufacturers / Developers: Bring Me On (Unofficially) for R&D / QA
+## 5. Minor remarks and constructive complaints to game developers
 
-Addressing product, engineering, and HR teams directly at:
+Dear interactive game authors,
+
+Part of the pain honestly belongs to the API, but the second half you deliver to the user yourselves. Even in scripts adapted for strokers, logs regularly surface very real jumps that then have to be sorted out on the third intermediate side (hardware cannot do it, game demands it):
+
+1. **Physically tough timings and mixed patterns.** Logs still contain very sharp transitions (`Duration: 75-230 ms` for a noticeable stroke) or alternating `470 ms` with double `232 ms` inserts. On an OSR2+ with powerful servos that might work, but on a regular stroker with a stepper motor over Wi-Fi with `80-200 ms` RTT, that is already a lottery
+3. **"There-and-back" packets in one tick.** Sending two opposite commands `0-25 ms` apart is more of a dump into the device queue than a meaningful trajectory. If commands are expected to queue up, you need to account for the fact that at minimum some of them will not have time to execute
+4. **Monolithic 3-5 second vectors.** `Duration: 2670` or `5300` on a single `0-1` stroke dumps the job onto the driver/firmware of figuring out what exactly happens during those five seconds given the minimum motor speed (what it comes up with is jerks due to low speed, and the official API cannot do linear distribution)
+5. **Lack of movement semantics.** The protocol only knows `(Position, Duration)` and does not hint whether it is a smooth glide, a short thrust, or a `120 BPM` rhythm series - so the driver has to **guess the game's intent** from a counter of several `~350 ms` commands in a row
+
+**What can be done even better (even within the existing Buttplug):**
+- Account for the device's physical minimum in `Duration` and Wi-Fi/BLE network latency on real hardware
+- Avoid opposite endpoints in the same tick. For rhythm series, a stable tempo and amplitude feel orders of magnitude better. At least add a corresponding toggle in the settings
+- Play around with patterns in your games, giving feedback that matches the visuals. Admit it, it would be nicer to get 0-0.8-0.5-1 over a long distance than a boring 0-1
+
+---
+
+## 6. Summary and appeal to manufacturers / developers: hire me unofficially for R&D / QA
+
+I am addressing product, engineering, and HR teams directly:
 - **Lovense**,
 - **Ohdoki Inc. / SweetTech AS (The Handy)**,
 - **Triple A Internetshops GmbH / EIS GmbH (Satisfyer)**,
-- and other companies building smart strokers, sex machines, and companion apps,
+- and other companies making smart strokers, sex machines, and their own control apps
 
-as well as game developers who want to explore tactile experiences in their projects:
+As well as game developers who would like to research and explore integrating haptic experiences into their projects
 
-If you need someone in an **R&D researcher or hardware/software tester** role — **reach out**. I currently have a day job, so I do this research and tinkering in my free time. Every device and experiment is **self-funded** to help popularize DIY development in the Russian-speaking community (with English translations coming next) — I genuinely believe this is an underrated niche that's becoming more accessible every year.
+If you need someone for the role of **R&D researcher or product / software tester** - **write to me**. I am currently employed, but I do research and tech in my free time. All device purchases and research are funded out of **my own pocket** to popularize DIY development among the Russian-speaking audience (and in the future with translations for English speakers), and I believe this is a very underrated niche that with the current pace of technology is becoming more and more accessible
 
-How I can help you:
-- I don't just tap buttons in an app — I **dissect protocols, build motion trajectories, and measure physical speed and latency limits down to the millisecond**
-- I turn vague complaints like "jerky / sluggish / off-beat" into concrete, testable hypotheses (from S-curves to coalescing windows and `SyncTime`). Some sites charge money for scripts like these, which keeps device adaptation stuck in an underground niche
-- I test on myself and surface real issues across **hardware, firmware, network protocols, and live game integrations** (while also building my own "Hive.0" ecosystem, designed as a **platform for any integration with any device**)
-- Most importantly: **limitations users are forced to put up with genuinely drive me crazy.** I won't write "verified, returns 200 OK" in a report. I'll keep digging until the hardware delivers the tactile experience I expect.
-  
+How I can be useful to you:
+- I care about quality results, not fast ones - I **take apart protocols, build motion trajectories, measure physical limits of speed and response in milliseconds**
+- I try to translate the feeling of "jerky / sluggish / off-beat" into concrete, testable hypotheses and patterns (from S-curves to coalescing windows and `SyncTime`). Some sites charge money for such scripts, which keeps device adaptation stuck in an "underground" niche
+- I experiment on myself and bring up issues of **hardware, firmware, network protocols, and real game integrations** (and I am also building my own "УЛЕЙ.0" ecosystem, planned as a **platform for any integrations of any haptic devices**)
+- And most importantly: **I am genuinely infuriated by the limitations users are forced to put up with**. I will not write in a report "tested, command returns 200 OK". I will push until the hardware starts giving the haptic experience I expect, if it is within my power
+
 Got any change?
 
 ---
 
-My contacts:
+My contact details:
  - [Email](noliki.vr@gmail.com)
  - [Telegram](https://t.me/nthawi)
- - Links to projects, social media, and ways to support are listed in the main project section
+ - Links to projects, social networks, and ways to support are listed in the main project block
 
 ---
 
-*This open letter was prepared based on real tests and live logs from the "УЛЕЙ.0" (`HIVE.0`) project. All coincidences are coincidental. Let's make the user experience even better.*
-Apologies for the translation; I used a translation tool. In case of any inaccuracies, please refer to the original message
+*This open letter was prepared based on the results of real tests and live logs from the "УЛЕЙ.0" (`HIVE.0`) project. Any coincidences are accidental. Let's make the user experience even better*
+
+The original was written in Russian; in case of any inaccuracies, please refer to the original
