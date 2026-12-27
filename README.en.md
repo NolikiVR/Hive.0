@@ -2,7 +2,13 @@
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/README.md)
 
-HIVE.0 **Haptic Integration Versatile Engine** - a server program that turns data from games into tactile sensations on a wide variety of devices: DIY haptic "bees" (technical name **ITA**), linear actuators "dog-bee" (technical name **LTA**), BLE devices via the buttplug protocol and Solace Pro via Lovense Remote (callsign "HORNet")
+HIVE.0 **Haptic Integration Versatile Engine** is a free, partially open ecosystem that makes it easier to connect haptic peripherals to games
+>This project does not present itself as yet another middleman and unnecessary extra software, but on the contrary uses existing protocols, **complementing and improving them** in terms of usage and ease of connection
+
+At the moment there are two types of DIY devices: a small haptic point, the "bee" (technical name **[ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA)**), and control of large motors \ linear actuators, the "dog-bee" (technical name **[LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA)**), as well as support for hundreds of BLE devices via the buttplug protocol and Solace Pro via Lovense Remote as a separate device type (callsign "HORNet")
+
+## A disclaimer for vibecoding haters
+> This project was designed and built independently from scratch over more than a year with my own money: hardware purchases, power and latency tests, architecture design, protocol reverse engineering, video shooting and editing, building the setup configurator, UX analytics, lore, documentation, running social media and a ton of other things the average user has no idea about. I am offering not just `yet another program`, but a ready-made architecture on top of which you can develop new devices, create commercial offers and use practically all existing haptic devices. Neural networks were used in this project, but they were used as a tool to speed up writing routine code, creating detailed descriptions, running through huge amounts of logs to understand the core of problems and reviewing the code being written. We live in an era when this has to be explained, bruh
 
 Author: ОЭЛ "Нолики ВР" · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr) · [Site](https://noliki-lab.ru)
 
@@ -18,7 +24,7 @@ Author: ОЭЛ "Нолики ВР" · [GitHub](https://github.com/NolikiVR/Hive.
 6. [Interface](#interface)
 7. [Device types and settings](#device-types-and-settings)
 8. [Battery test](#battery-test)
-9. [Own Buttplug server (API for games)](#own-buttplug-server-api-for-games)
+9. [Own server](#own-buttplug-server-api-for-games)
 10. [Running on Linux](#running-on-linux)
 11. [Settings file and support report](#settings-file-and-support-report)
 12. [Diagnostics and FAQ](#diagnostics-and-faq)
@@ -39,43 +45,39 @@ Each device type has its own control method:
 
 | Device | Control method |
 |---|---|
-| "bee" / "dog-bee" | direct BLE broadcast via USB dongle |
+| ["bee"](https://github.com/NolikiVR/Hive.0/tree/main/ITA) / ["dog-bee"](https://github.com/NolikiVR/Hive.0/tree/main/LTA) | direct BLE broadcast via USB dongle |
 | BLE devices [full list](https://iostindex.com) | Buttplug protocol |
 | Solace Pro | local HTTP API of the Lovense Remote app |
 
-There are also several signal sources: VRChat sends data over OSC, and many games can only speak the Buttplug protocol
+There are also several signal sources: VRChat sends data over OSC, and games broadcast over the Buttplug protocol
 
-HIVE sits in the middle and brings everything into one window:
+HIVE sits in the middle and brings everything into one place:
 
-- receives **OSC from VRChat** (touch zones, PhysBones, contact receivers)
-- receives **commands from games via the Buttplug protocol** through its own built-in server
+- receives **OSC from VRChat** (touch zones)
+- receives **commands from games by emulating the Buttplug protocol** through its own built-in server
 - distributes the signal to all connected devices at once, applying its own rules and settings policy for each: strength, dead zone, stroke limit, etc.
 
-**One program, one set of settings, any devices**
-Demonstration on [YouTube](https://www.youtube.com/watch?v=jKqfowoxnH0) 
+The concept of this project is **one program, one set of settings, any devices**
+- A demonstration of the device lineup is on [YouTube](https://www.youtube.com/watch?v=jKqfowoxnH0)
+- You can check prices and put together a setup in the [configurator](https://hive.noliki-lab.ru)
 
 ## Features
 
-- **Everything in one window.** DIY devices, BLE-supported devices and Solace Pro are visible in one table, each device has its own settings, zones and strength
-- **Zone binding.** Each device listens to its own OSC zone (and you can assign several zones to one device). Zones are found automatically: just touch the right spot in the game and the program will offer it
-- **Flexible response tuning.** Strength, dead zone (lower and upper threshold), vibration tests right from the settings window
-- **Unified server for games.** Games see your devices, Solace and BLE devices as Buttplug-protocol devices, without the Intiface Central frontend as a middleman
-- **Solving the "one client" problem.** Usually only one program can connect to Intiface. HIVE takes that place itself and pretends to be Intiface for games, so a game and VRChat control your devices at the same time without disconnecting anything. This is only for convenience, so you don't have to turn programs on and off when switching from game to game
-- **Smooth Solace Pro movement.** Control is built not through the Buttplug protocol but through the official app using the PatternV2 protocol, generated from the time passed by the game. If the game demands faster than the mechanism can go, extra movements are merged while preserving full amplitude
-- **Battery lifetime test.** Used to check the runtime of a setup of DIY bees and dog-bees
-- **Customizable interface.** Compact and advanced modes, light and dark themes
-- **Event log.** Detailed operation log and API for debugging
-- **Intiface engine starts automatically** and runs in the background: no separate Intiface frontend window needed
-- **Update check and support report** in the "About" window
-- **Windows, Linux** (see [separate section](#running-on-linux))
+- **Everything in one.** bees, dog-bees and other BLE and not only devices in one place for convenient control
+- **Easy VRChat binding.** just press a button and pick an area, takes 10 seconds and no need to modify your avatar
+- **Flexible settings.** For each device you can configure zones, dead zones and motor strength
+- **Smooth Solace Pro movement.** A huge amount of work went into making it run properly, smoothly and pleasantly, the way you'd expect. The problems and solutions are described in /LETTER
+- **Battery lifetime test.** Contains tests for checking the runtime of your own bee and dog-bee builds
+- **Event log.** Convenient logs for digging into problems in detail
+- **Intiface engine under the hood.** Sits next to the program and runs in the background if needed, no need to keep separate windows open
 
 ## How it all works
 
 ```
                       ┌────────────────────────────────────────────┐
- VRChat OSC :9001 --->│                                            │---> USB dongle ---> "bees" и "dog-bees"
+ VRChat OSC :9001 --->│                                            │---> USB dongle ---> "bees" and "dog-bees"
                       │                  HIVE.0                    │
- game Buttplug ------>│    (зоны · сила · слепая зона · лимиты)    │---> Intiface engine ws://…:12346 ---> BLE device
+ game Buttplug ------>│   (zones · strength · dead zone · limits)  │---> Intiface engine ws://…:12346 ---> BLE devices
  ws://…:12345         │                                            │
                       │                                            │---> Lovense Remote (HTTP) ---> Solace Pro
                       └────────────────────────────────────────────┘
@@ -83,7 +85,7 @@ Demonstration on [YouTube](https://www.youtube.com/watch?v=jKqfowoxnH0)
 
 - **OSC** - UDP, default port **9001**. Zone name is the binding zone name, value is a numeric argument. Zones with the words `voice` or `tracking` in the name are ignored during search. If no data arrives for 10 seconds, the OSC indicator goes out
 - **Dongle** - serial port, 115200 baud. The program finds the dongle itself: sends `PING_TRANSMITTER` and waits for `PONG_TRANSMITTER_OK`
-- **Intiface** - the program connects to the engine over WebSocket (`ws://127.0.0.1:12346`) and starts it itself if needed.
+- **Intiface** - the program connects to the console engine over WebSocket (`ws://127.0.0.1:12346`), starting it itself if needed
 - **Solace Pro** - via the local HTTP API of Lovense Remote (position command 0–100 or PatternV2 array)
 - **API for games** - own Buttplug server on port **12345** replacing Intiface, protocols v3 and v4
 
@@ -91,38 +93,38 @@ Demonstration on [YouTube](https://www.youtube.com/watch?v=jKqfowoxnH0)
 
 ### Windows
 
-1. Download the executable of the latest version from the releases page and unpack it into any folder you have write access to
-2. Run the program. Settings are saved to `ita_config.json` next to the program
+1. Download the exe file from the [releases page](https://github.com/NolikiVR/Hive.0/releases)
+2. Run the program. Settings and other cache are created on first launch and are stored in %LOCALAPPDATA%\HIVE
 
-### What you need depending on your devices
+### What you need
 
-- **ITA/LTA devices** - a USB dongle connected to the computer (list of boards will be given later)
-- **Bluetooth devices** - the Buttplug engine (see below)
-- **Solace Pro** - the Lovense Remote app (PC\phone\headset) with local API / game mode enabled. The device address like `https://192-168-01-01.lovense.club:30010` is taken from the settings of that mode
+- **[ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA) / [LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA) devices** - a USB dongle connected to the computer
+- **Bluetooth devices** - a Bluetooth adapter
+- **Solace Pro** - the Lovense Remote app (PC\phone\headset) with game mode enabled. The device address like `https://192-168-01-01.lovense.club:30010` is taken from the settings of that mode. A direct connection requires a Bluetooth adapter
 
-### Buttplug engine (for BLE devices)
+### Connecting the Buttplug engine
 
-Put **`intiface-engine`** next to the program (in the root or in the `engine` / `IntifaceCentral` folder). This is the console version without a window, the program will start it in the background itself and close it on exit. Download links are in the "Settings" window under "Launch Intiface at startup":
+Put **`intiface-engine`** next to the program (in the root or in the `engine` / `IntifaceCentral` folder). This is the console version of the interface, the program will start it in the background itself and close it on exit. Download links are in the program's "Settings" window
 
-- [intiface-engine](https://github.com/intiface/intiface-engine/releases) - **recommended**: works without a window;
-- [Intiface Central](https://github.com/intiface/intiface-central/releases) - fallback option. This is a windowed frontend app: the program will launch it and hide the window (Windows). It must have server autostart and port `12346` enabled. Use only for some checks or for a sense of control
-
-If neither is nearby, the program works without BLE devices, or connects to an Intiface you started yourself on port `12346`
+If there is no engine nearby, the program works without BLE devices. Alternatively, you can connect to Intiface, but set the port to `12346`
 
 ## Quick start
 
-1. Run the program. In the left panel there are three indicators: **OSC**, **Dongle**, **Intiface**
+1. Run the program
 2. To connect VRChat, enable OSC in it (`Action Menu -> Options -> OSC -> Enabled`). When data arrives, the OSC indicator lights up
-3. Insert the dongle - the "Dongle" indicator lights up, a successful connection message appears in the log. Devices (ITA\LTA) appear in the table as they are discovered by the transmitter
-4. For each device you need to set a **zone** for binding, enter the zone name manually or pick from the real-time values submenu (magnifying glass icon). Adjust strength and dead zones in the settings (gear icon)
+3. Insert the dongle - the "Dongle" indicator lights up, a successful connection message appears in the log. Devices (ITA\LTA) appear in the table on their own
+4. For each device you need to set a **zone** for binding, enter the zone name manually or pick it from the selection menu (magnifying glass icon)
 5. If you need BLE devices - make sure the Buttplug engine is downloaded, enabled in settings and the "Intiface" indicator is lit, then add a device via "+ BLE"
 6. If you need to work with games via Buttplug - enable the API in the program settings (see [API section](#own-buttplug-server-api-for-games))
 
-## Interface (Applicable to version 3.8b; subject to change in the future)
+[Video guide](https://www.youtube.com/shorts/ADX7sZDj5ik) on connecting a device to the server and VRChat
+
+## Interface
+(Applicable to version 3.8b; subject to change in the future)
 
 <img width="1180" height="688" alt="interface" src="https://github.com/user-attachments/assets/3558c510-24b8-42ba-8a99-b41226e303f0" />
 
-**Left panel** — logo, name, community link, status indicators and event log
+**Left panel** - logo, name, community link, status indicators and event log
 
 | Indicator | Meaning |
 |---|---|
@@ -140,8 +142,8 @@ If neither is nearby, the program works without BLE devices, or connects to an I
 
 **Window modes**
 
-- **Compact** - only logo and device table. Minimum window size 450×620. **To view the device name and battery charge, hover and hold the cursor on the device row**
-- **Advanced** - full interface with log table and extended data. Minimum size 1120×620.
+- **Compact** - only logo and device table. **To view the device name and battery charge, hover and hold the cursor on the device row**
+- **Advanced** - full interface with log table and extended data
 
 **Program settings**
 
@@ -161,11 +163,11 @@ If neither is nearby, the program works without BLE devices, or connects to an I
 
 - links to the project, community, support
 - **"Check for updates"** - compares the version with the latest GitHub release and shows a download link if a newer one exists
-- **"Save report"** - saves a dump to `ulei-report.txt` for support (see [below](#settings-file-and-support-report)).
+- **"Save report"** - saves a dump to `HIVE-report.txt` for support (see [below](#settings-file-and-support-report)).
 
 ## Device types and settings
 
-### ITA / LTA devices (via dongle)
+### [ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA) / [LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA) devices (via dongle)
 
 <img width="649" height="302" alt="image" src="https://github.com/user-attachments/assets/b78ec5fc-1d4c-4af2-8a3c-9e69fccd30d2" />
 
@@ -190,11 +192,12 @@ Connected through the Buttplug engine and configured the same way: zone, strengt
 
 <img width="650" height="592" alt="image" src="https://github.com/user-attachments/assets/598262cd-d375-48c4-97fe-da47b5f399ca" />
 
-In BLE mode functionality was extremely limited, so the connection method was changed and it connects as a positioning device, so the settings are different
+When connected through Intiface the functionality was extremely limited, so the connection method was changed and it connects as a positioning device, so the settings are different
 
 | Setting | Action |
 |---|---|
 | Address (URL) | Lovense Remote address on the local network |
+| Direct Bluetooth connection | Uses a direct connection to the device with no middlemen |
 | Stroke limit (from/to, 0–100 %) | Within what limits the rod moves |
 | Inversion | Reverses direction: off by default and zero at the bottom, when on zero at the top |
 | Delay buffer, ms (0–3000, default 200) | A constant delay setting to speed up movement relative to the game. Needed so the command queue on the device keeps up with game commands: more is smoother but later. Not used for OSC |
@@ -208,7 +211,7 @@ A detailed description of the API protocol will be provided later. The operating
 
 <img width="526" height="300" alt="image" src="https://github.com/user-attachments/assets/70c34994-0433-4cd5-ae6a-2ef07a9f6e9e" />
 
-For ITA/LTA devices, the device settings (gear) have a **"Battery test…"** button. It opens a separate window where you can test a device setup for runtime in active mode
+For [ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA) / [LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA) devices, the device settings have a **"Battery test…"** button. It opens a separate window where you can test a device setup for runtime in active mode
 
 While vibration is running, the device cannot respond, so once every 20 seconds the program pauses:
 
@@ -218,7 +221,7 @@ While vibration is running, the device cannot respond, so once every 20 seconds 
 
 If there is no response to 3 questions in a row, the battery is considered dead. Runtime is counted until the last device response. The window shows runtime, charge at start and current\final. The test stops when the device disconnects, the dongle is lost, the device is deleted, or the window is closed
 
-> The test is only available for DIY ITA/LTA devices. The pauses slightly reduce load, giving the battery a rest, which insignificantly affects duration but emulates a more realistic check without going into over-discharge
+> The test is only available for DIY [ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA)/[LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA) devices. The pauses slightly reduce load, giving the battery a rest, which insignificantly affects duration but emulates a more realistic check without going into over-discharge
 
 ## Own Buttplug server (API for games)
 
@@ -226,7 +229,7 @@ If there is no response to 3 questions in a row, the battery is considered dead.
 
 HIVE contains a built-in analogue of the [Buttplug](https://buttplug.io) protocol WebSocket server (versions 3 and 4). By default it listens on `ws://127.0.0.1:12345` (all games and mods connect there by default)
 
-For a game it looks like a normal Intiface frontend. In the device list it sees your devices, Solace Pro and BLE as standard toys. ITA\LTA are named "Bee"
+For a game it looks like a normal Intiface frontend. In the device list it sees your devices, Solace Pro and BLE as standard toys. [ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA)\[LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA) are named "Bee"
 
 ### What it replaces and why
 
@@ -234,7 +237,7 @@ For a game it looks like a normal Intiface frontend. In the device list it sees 
 Only needed for convenience as an all-in-one interface, to avoid switching between different frontends to connect to different games. HIVE itself is a client, which allows it to independently process commands from any sources, apply user settings and route devices along the right control branches
 
 **2. Opens up devices to games that Intiface doesn't have.**
-ITA/LTA devices talk over their own radio protocol through the dongle, which, in perspective, allows creating **any haptic devices** (the protocol will probably appear later) and Solace Pro - via Lovense Remote. For a game they appear as normal Buttplug devices
+[ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA) / [LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA) devices talk over their own radio protocol through the dongle, which, in perspective, allows creating **any haptic devices** (the protocol will appear later) and Solace Pro - via Lovense Remote and direct connections. For a game they appear as normal Buttplug devices
 
 **3. Applies your rules to game commands.**
 All game commands pass through the same settings as the OSC signal: strength, dead zone, stroke limit, conversion to Solace Pro patterns. A game cannot exceed the limit you set
@@ -258,7 +261,7 @@ The server responds **byte-for-byte the same as real Intiface**: compact JSON wi
 2. Enable **Hive API**, change the port if needed (don't if you don't know why)
 3. In the game specify the address `ws://127.0.0.1:12345` (in most games this is the default Intiface port, and nothing needs to be changed if Intiface Central is closed)
 
-**If you have Intiface Central running.** Its own server occupies port 12345 by default, and our server needs that port too. There are two ways:
+**If you have Intiface Central running.** Its own server occupies port 12345 by default, and our server needs that port too. There are three ways:
 
 - let the program launch the engine (autostart is enabled by default) and don't start Intiface Central manually, then nothing needs to be changed in settings
 - or start Intiface Central but manually move its server to port `12346`: the program connects to it at the address from settings
@@ -266,32 +269,31 @@ The server responds **byte-for-byte the same as real Intiface**: compact JSON wi
 
 ### Debugging
 
-Enable "Log game (API) traffic" - all game traffic goes to the log:
+Enable "Log game (API) traffic" - a detailed log will be output:
 
 ```
-[API] <- {…}     запрос игры
-[API] -> {…}     ответ программы
+[API] <- {…}     game request
+[API] -> {…}     program response
 ```
-
 
 The log is limited to 25 lines per second (so as not to slow down traffic), the rest are counted and summarized in one line "debug lines skipped"
 
 ## Running on Linux
 
-**The Linux version will come later, this text is for reference**
+**The Linux version will come later, this text is for reference only and was written by a neural network, the information is not verified**
 
 Linux support is planned, what you need to know before running:
 
 1. **Intiface engine.** You need a Linux build of the console `intiface-engine`. Put it in the `engine` folder next to the program. If the file has no execute permission, the program will set it itself. Intiface Central on Linux does not hide its window, so use only the console engine for background work
 2. **Bluetooth.** You need a working BlueZ (`bluetoothd`) and user permissions for Bluetooth
 3. **Dongle.** The user must be in the `dialout` group (on some distributions `uucp`): `sudo usermod -aG dialout $USER`, then log back in. Without this the dongle is not found, but the program will show a hint in the log
-4. **Config.** If the program folder is not writable (for example `/usr/bin` or AppImage), the config, engine log and report are saved to `~/.config/ITA` (or `$XDG_CONFIG_HOME/ITA`). If the folder is writable, the program works in standalone mode, like on Windows
+4. **Config.** If the program folder is not writable (for example `/usr/bin` or AppImage), the config, engine log and report are saved to `~/.config/HIVE` (or `$XDG_CONFIG_HOME/HIVE`). If the folder is writable, the program works in standalone mode, like on Windows
 5. **Qt.** The graphical shell needs system Qt libraries (for example `libxcb-cursor0`). If the window does not open, install them and check the console message
 6. **Build.** it is not yet known how to build and with what
 
 ## Settings file and support report
 
-Settings are stored in `config.json` next to the program. On Linux with an unwritable program folder — in `~/.config/ITA`.
+Settings and cache are stored in %LOCALAPPDATA%\HIVE
 
 Main keys:
 
@@ -309,7 +311,7 @@ For each device the following are stored: zone, strength, dead zone, toggle stat
 
 The file can be copied between computers. Delete it to reset settings
 
-**Support report.** The "Save report" button in the "About" window creates `ulei-report.txt` next to the config: version, system, settings (without Intiface address and Solace addresses), program log and the end of the engine log. It can be sent to the author when debugging problems on request
+**Support report.** The "Save report" button in the "About" window creates `HIVE-report.txt` next to the config: version, system, settings (without Intiface address and Solace addresses), program log and the end of the engine log. It can be sent to the author when debugging problems on request
 
 ## Diagnostics and FAQ
 
@@ -338,7 +340,7 @@ Make sure the "Intiface" indicator is lit and the device is on and not occupied 
 
 ## Known limitations
 
-- ITA\LTA devices control only one motor. Multi-motor control will be implemented later
+- [ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA) \ [LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA) devices control only one motor. Multi-motor control will be implemented later
 - Battery test is only available for DIY devices on the dongle
 - When thinning fast Solace Pro strokes, extreme points alternate, but the program may shift the game's movement phase. Control may be revised in the future
 - The main platform is Windows. On Linux and macOS the program is not tested but will be available later
@@ -352,9 +354,11 @@ Make sure the "Intiface" indicator is lit and the device is on and not occupied 
 - Patreon: <https://www.patreon.com/cw/noliki_vr>
 - Donation Alerts: <https://dalink.to/noliki_vr>
 - YouTube: <https://www.youtube.com/@NolikiVR>
-  
+- Device firmware configurator: <https://hive.noliki-lab.ru>
+
 **License:** [License](https://github.com/NolikiVR/Hive.0/blob/main/LICENSE)
 
 ---
 
 *Documentation is being changed\expanded*
+Made by Noliki with love <3. If you've read this far, I say hi to you
