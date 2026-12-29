@@ -7,7 +7,7 @@ HIVE.0 **Haptic Integration Versatile Engine** is a free, partially open ecosyst
 
 At the moment there are two types of DIY devices: a small haptic point, the "bee" (technical name **[ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA)**), and control of large motors \ linear actuators, the "dog-bee" (technical name **[LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA)**), as well as support for hundreds of BLE devices via the buttplug protocol and Solace Pro via Lovense Remote as a separate device type (callsign "HORNet")
 
-## Disclaimer regarding the devaluation of labor
+## A note regarding the devaluation of labor
 > This project was designed and built independently from scratch over more than a year with my own money: hardware purchases, power and latency tests, architecture design, protocol reverse engineering, video shooting and editing, building the setup configurator, UX analytics, lore, documentation, running social media and a ton of other things the average user has no idea about. I am offering not just `yet another program`, but a ready-made architecture on top of which you can develop new devices, create commercial offers and use practically all existing haptic devices. Neural networks were used in this project, but they were used as a tool to speed up writing routine code, creating detailed descriptions, running through huge amounts of logs to understand the core of problems and reviewing the code review. We live in an era when this has to be explained, bruh
 
 Author: ОЭЛ "Нолики ВР" · [GitHub](https://github.com/NolikiVR/Hive.0) · [Telegram](https://t.me/noliki_vr) · [Site](https://noliki-lab.ru)
