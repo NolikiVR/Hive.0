@@ -1,4 +1,4 @@
-# An open letter to developers of intimate toys (using Lovense as an example), haptic devices, and interactive games: how I tried to make a linear actuator get along with reality
+# An open letter to developers of intimate toys (using Lovense as an example), haptic devices, and interactive games: how I tried to make a stroker get along with reality
 
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/LETTER/LETTER.md)
  
