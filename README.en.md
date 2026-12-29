@@ -3,7 +3,7 @@
 [EN](https://github.com/NolikiVR/Hive.0/blob/main/README.en.md) | [RU](https://github.com/NolikiVR/Hive.0/blob/main/README.md)
 
 HIVE.0 **Haptic Integration Versatile Engine** is a free, partially open ecosystem that makes it easier to connect haptic peripherals to games
->This project does not present itself as yet another middleman and unnecessary extra software, but on the contrary uses existing protocols, **complementing and improving them** in terms of usage and ease of connection
+>This project does not present itself as yet another intermediary layer or piece of superfluous software, rather, it leverages existing protocols **enhancing and improving them** in terms of usability and ease of connection—by bringing them all together into a single application
 
 At the moment there are two types of DIY devices: a small haptic point, the "bee" (technical name **[ITA](https://github.com/NolikiVR/Hive.0/tree/main/ITA)**), and control of large motors \ linear actuators, the "dog-bee" (technical name **[LTA](https://github.com/NolikiVR/Hive.0/tree/main/LTA)**), as well as support for hundreds of BLE devices via the buttplug protocol and Solace Pro via Lovense Remote as a separate device type (callsign "HORNet")
 
